@@ -512,7 +512,7 @@ fun HomeScreen(
                     Box(
                         modifier = Modifier
                             .fillMaxSize()
-                            .background(Color.Black)
+                            .background(androidx.compose.ui.graphics.Color.Black)
                     ) {
                         val imgModel: Any? = picked.localPath?.takeIf { it.isNotBlank() }
                             ?: picked.thumbnailPath?.takeIf { it.isNotBlank() }
@@ -531,9 +531,9 @@ fun HomeScreen(
                                 .align(Alignment.TopEnd)
                                 .padding(16.dp)
                                 .clip(CircleShape)
-                                .background(Color.Black.copy(alpha = 0.55f))
+                                .background(androidx.compose.ui.graphics.Color.Black.copy(alpha = 0.55f))
                         ) {
-                            Icon(Icons.Filled.Close, contentDescription = "Close", tint = Color.White)
+                            Icon(Icons.Filled.Close, contentDescription = "Close", tint = androidx.compose.ui.graphics.Color.White)
                         }
                         Row(
                             modifier = Modifier
@@ -551,8 +551,8 @@ fun HomeScreen(
                                 modifier = Modifier.weight(1f).height(52.dp),
                                 shape = RoundedCornerShape(16.dp),
                                 colors = ButtonDefaults.outlinedButtonColors(
-                                    containerColor = Color.Black.copy(alpha = 0.6f),
-                                    contentColor = Color.White
+                                    containerColor = androidx.compose.ui.graphics.Color.Black.copy(alpha = 0.6f),
+                                    contentColor = androidx.compose.ui.graphics.Color.White
                                 )
                             ) {
                                 Icon(Icons.Filled.Casino, contentDescription = null, modifier = Modifier.size(18.dp))
@@ -563,7 +563,7 @@ fun HomeScreen(
                                 onClick = {
                                     val w = picked
                                     randomPickedWallpaper = null
-                                    onWallpaperClick(w)
+                                    onWallpaperClick(w.id)
                                 },
                                 modifier = Modifier.weight(1f).height(52.dp),
                                 shape = RoundedCornerShape(16.dp)

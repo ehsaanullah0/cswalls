@@ -1,4 +1,4 @@
-package me.jaival.CSWalls.ui.screens.onboarding
+package me.jaival.telewalls.ui.screens.onboarding
 
 import android.content.Intent
 import android.net.Uri
@@ -73,9 +73,9 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import me.jaival.CSWalls.core.telegram.TelegramAuthState
-import me.jaival.CSWalls.ui.components.glassmorphism
-import me.jaival.CSWalls.viewmodel.AuthViewModel
+import me.jaival.telewalls.core.telegram.TelegramAuthState
+import me.jaival.telewalls.ui.components.glassmorphism
+import me.jaival.telewalls.viewmodel.AuthViewModel
 
 @Composable
 fun OnboardingScreen(
