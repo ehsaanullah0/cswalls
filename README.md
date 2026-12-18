@@ -21,3 +21,46 @@ A Material 3 Expressive Android wallpaper client powered by Telegram (TDLib), re
 ## Attribution
 
 Originally based on the open-source [TeleWalls](https://github.com/jaival-11/TeleWalls) project.
+
+---
+
+<p align="center">
+  <a href="https://ehsaan.odoo.com/support">
+    <img height="68" alt="btn-support-ehsaanplay" src="https://github.com/user-attachments/assets/6cb0098c-350c-4da9-93e0-01b3f881f488" />
+  </a>
+</p>
+
+ <div align="center">
+
+## MORE FROM EHSAAN
+
+
+<p align="center">
+  <a href="https://instagram.com/csehsaan">
+    <img src="https://img.shields.io/badge/INSTAGRAM-D3D3D3?style=for-the-badge&logo=instagram&logoColor=111111&labelColor=D3D3D3" />
+  </a>
+  <a href="https://facebook.com/csehsaan">
+    <img src="https://img.shields.io/badge/FACEBOOK-D3D3D3?style=for-the-badge&logo=facebook&logoColor=111111&labelColor=D3D3D3" />
+  </a>
+  <a href="https://x.com/csehsaan">
+    <img src="https://img.shields.io/badge/X_TWITTER-D3D3D3?style=for-the-badge&logo=x&logoColor=111111&labelColor=D3D3D3" />
+  </a>
+  <a href="https://youtube.com/@csehsaan">
+    <img src="https://img.shields.io/badge/YOUTUBE-D3D3D3?style=for-the-badge&logo=youtube&logoColor=111111&labelColor=D3D3D3" />
+  </a>
+</p>
+
+[EHSAAAN PLAY](https://ehsaanplay.ai.studio)
+[EHSAAN QR](https://ehsaanqr.ai.studio) |
+[EHSAAN FLOW](https://ehsaanflow.ai.studio) |
+[EHSAAN COLOUR](https://ehsaancolour.ai.studio)
+
+---
+
+<div align="center">
+This app is made by using different ai models and my creativity.
+</div>
+
+<div align="center">
+ <sub>Built with ❤️ for every simplicity lover</sub>
+ </div>
