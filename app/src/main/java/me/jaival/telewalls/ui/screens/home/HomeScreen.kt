@@ -183,6 +183,20 @@ fun HomeScreen(
         }
     }
 
+    var isHeaderVisible by remember { mutableStateOf(true) }
+    val headerNestedScroll = remember {
+        object : androidx.compose.ui.input.nestedscroll.NestedScrollConnection {
+            override fun onPreScroll(
+                available: androidx.compose.ui.geometry.Offset,
+                source: androidx.compose.ui.input.nestedscroll.NestedScrollSource
+            ): androidx.compose.ui.geometry.Offset {
+                if (available.y < -8f) isHeaderVisible = false
+                else if (available.y > 8f) isHeaderVisible = true
+                return androidx.compose.ui.geometry.Offset.Zero
+            }
+        }
+    }
+
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background
     ) { innerPadding ->
@@ -192,7 +206,9 @@ fun HomeScreen(
                 .padding(innerPadding)
         ) {
             Column(
-                modifier = Modifier.fillMaxSize()
+                modifier = Modifier
+                    .fillMaxSize()
+                    .androidx.compose.ui.input.nestedscroll.nestedScroll(headerNestedScroll)
             ) {
                 if (isSelectionMode) {
                     BatchSelectionHeader(
@@ -211,8 +227,9 @@ fun HomeScreen(
                         modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
                     )
                 } else {
-                    // Header bar
-                    Row(
+                    // Header bar (auto-hides on scroll)
+                    androidx.compose.animation.AnimatedVisibility(visible = isHeaderVisible) {
+                        Row(
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(horizontal = 20.dp, vertical = 12.dp),
@@ -268,6 +285,7 @@ fun HomeScreen(
                     }
 
                     Spacer(modifier = Modifier.height(6.dp))
+                    }
 
                     // Category Chips Bar
                     val availableCategories = remember(categories) {
