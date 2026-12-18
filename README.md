@@ -10,7 +10,7 @@ A Material 3 Expressive Android wallpaper client powered by Telegram (TDLib), re
 - **Custom Telegram API Login**: Built-in `api_id` and `api_hash` login flow for your own Telegram account.
 - **Material 3 Expressive UI**: Translucent floating bottom navigation bar, clean `"Search titles"` bar, expandable `+` action menu with **Add Telegram Channel**, and a new minimal mountain + Telegram plane icon on lemon green.
 - **Storage Channel Management**: Delete Telegram storage channels directly from Account Settings.
-- **Developer Showcase**: Full-screen start showcase featuring Ehsaan Ullah's profile and projects.
+
 
 ## Links & Contact
 
@@ -58,9 +58,5 @@ Originally based on the open-source [TeleWalls](https://github.com/jaival-11/Tel
 ---
 
 <div align="center">
-This app is made by using different ai models and my creativity.
-</div>
-
-<div align="center">
- <sub>Built with ❤️ for every simplicity lover</sub>
+ <sub>Built with ❤️ for every wallpaper lover</sub>
  </div>
