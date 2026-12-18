@@ -84,17 +84,7 @@ fun TeleWallsNavGraph(
     val settingsViewModel: SettingsViewModel = hiltViewModel()
 
     val updateState by appUpdateViewModel.updateState.collectAsState()
-    val hasSeenWelcomeDialogState by settingsViewModel.hasSeenWelcomeDialog.collectAsState()
     val categories by uploadViewModel.categories.collectAsState()
-
-    if (hasSeenWelcomeDialogState == false) {
-        WelcomeDialog(
-            onAccept = {
-                settingsViewModel.setHasSeenWelcomeDialog(true)
-                appUpdateViewModel.checkForUpdatesOnAppOpen()
-            }
-        )
-    }
 
     UpdateAvailableDialog(
         updateState = updateState,

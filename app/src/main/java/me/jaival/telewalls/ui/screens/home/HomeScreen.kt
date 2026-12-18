@@ -514,17 +514,39 @@ fun HomeScreen(
                             .fillMaxSize()
                             .background(androidx.compose.ui.graphics.Color.Black)
                     ) {
-                        val imgModel: Any? = picked.localPath?.takeIf { it.isNotBlank() }
-                            ?: picked.thumbnailPath?.takeIf { it.isNotBlank() }
-                        coil.compose.AsyncImage(
-                            model = coil.request.ImageRequest.Builder(context)
-                                .data(imgModel)
-                                .crossfade(true)
-                                .build(),
-                            contentDescription = picked.title,
-                            contentScale = androidx.compose.ui.layout.ContentScale.Crop,
-                            modifier = Modifier.fillMaxSize()
-                        )
+                        var resolvedImagePath by remember(picked.id) {
+                            mutableStateOf(
+                                picked.localPath?.takeIf { it.isNotBlank() }
+                                    ?: picked.thumbnailPath?.takeIf { it.isNotBlank() }
+                            )
+                        }
+                        var isLoadingRandom by remember(picked.id) { mutableStateOf(resolvedImagePath == null) }
+
+                        LaunchedEffect(picked.id) {
+                            if (resolvedImagePath == null) {
+                                isLoadingRandom = true
+                                resolvedImagePath = viewModel.loadRandomPickImage(picked)
+                                isLoadingRandom = false
+                            }
+                        }
+
+                        if (resolvedImagePath != null) {
+                            coil.compose.AsyncImage(
+                                model = coil.request.ImageRequest.Builder(context)
+                                    .data(resolvedImagePath)
+                                    .crossfade(true)
+                                    .build(),
+                                contentDescription = picked.title,
+                                contentScale = androidx.compose.ui.layout.ContentScale.Crop,
+                                modifier = Modifier.fillMaxSize()
+                            )
+                        }
+                        if (isLoadingRandom) {
+                            CircularProgressIndicator(
+                                modifier = Modifier.align(Alignment.Center),
+                                color = primaryColor
+                            )
+                        }
                         IconButton(
                             onClick = { randomPickedWallpaper = null },
                             modifier = Modifier

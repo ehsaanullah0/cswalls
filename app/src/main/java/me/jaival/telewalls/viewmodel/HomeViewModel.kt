@@ -219,6 +219,14 @@ class HomeViewModel @Inject constructor(
         viewModelScope.launch { authRepository.dismissWelcomeNote() }
     }
 
+    suspend fun loadRandomPickImage(wallpaper: Wallpaper): String? {
+        val cached = wallpaper.localPath?.takeIf { it.isNotBlank() && java.io.File(it).exists() }
+            ?: wallpaper.thumbnailPath?.takeIf { it.isNotBlank() && java.io.File(it).exists() }
+        if (cached != null) return cached
+        return wallpaperRepository.loadThumbnailOnDemand(wallpaper)
+            ?: wallpaperRepository.downloadFullWallpaper(wallpaper)
+    }
+
     fun connectExternalChannel(linkOrUsername: String, onComplete: (Boolean, String) -> Unit = { _, _ -> }) {
         viewModelScope.launch {
             try {

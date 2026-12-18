@@ -232,7 +232,7 @@ fun SettingsScreen(
                         )
                     )
                     Text(
-                        text = "TeleWalls Configuration",
+                        text = "CSWalls Configuration",
                         style = MaterialTheme.typography.labelMedium.copy(
                             color = primaryColor,
                             fontWeight = FontWeight.SemiBold
@@ -763,7 +763,7 @@ fun SettingsScreen(
                         .verticalScroll(rememberScrollState())
                 ) {
                     Text(
-                        text = "TeleWalls is built using the following open source software libraries:",
+                        text = "CSWalls is built using the following open source software libraries:",
                         fontSize = 13.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.padding(bottom = 12.dp)

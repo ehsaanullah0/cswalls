@@ -70,7 +70,7 @@ fun DeveloperShowcaseScreen(
                     contentColor = MaterialTheme.colorScheme.onPrimaryContainer
                 ) {
                     Text(
-                        text = "CSWALLS v1.0.6",
+                        text = "CSWALLS v${me.jaival.telewalls.BuildConfig.VERSION_NAME}",
                         style = MaterialTheme.typography.labelMedium.copy(
                             fontWeight = FontWeight.Bold,
                             letterSpacing = 1.2.sp
