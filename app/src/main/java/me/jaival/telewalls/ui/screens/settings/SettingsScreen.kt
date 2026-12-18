@@ -289,9 +289,8 @@ fun SettingsScreen(
                             checked = reduceAnimations,
                             onCheckedChange = { settingsViewModel.setReduceAnimations(it) }
                         )
-                        SettingsDivider()
-                        SettingsSwitchItem(
-                            icon = Icons.Outlined.VisibilityOff,
+                        SettingSwitchRow(
+                            icon = Icons.Outlined.Animation,
                             title = "Hide Card Details",
                             subtitle = "Hide wallpaper name & resolution on cards",
                             checked = hideCardDetails,
