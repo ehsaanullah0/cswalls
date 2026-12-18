@@ -1,8 +1,8 @@
-# TeleWalls Revived
+# CS WALLS
 
 A Material 3 Expressive Android wallpaper client powered by Telegram (TDLib), revived and enhanced by **EHSAAN ULLAH** to support connecting any public Telegram wallpaper channel independently.
 
-## What's New in TeleWalls Revived
+## What's New in cswalls..
 
 - **Connect Any Telegram Channel**: Paste any `t.me/...` link or search by `@username` to connect public wallpaper channels directly to your collection.
 - **Live Channel Wallpaper Preview**: Preview the latest wallpapers uploaded to a channel in a 3-column grid before adding it.
@@ -14,7 +14,7 @@ A Material 3 Expressive Android wallpaper client powered by Telegram (TDLib), re
 
 ## Links & Contact
 
-- **Repository**: [github.com/ehsaanullah0/telewalls-revived](https://github.com/ehsaanullah0/telewalls-revived)
+- **Repository**: [github.com/ehsaanullah0/cswalls](https://github.com/ehsaanullah0cswalls)
 - **Telegram Community**: [@csehsaantalk](https://t.me/csehsaantalk)
 - **Developer Email**: worsmon@proton.me
 
