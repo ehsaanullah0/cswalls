@@ -4,22 +4,28 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- Minimalist rounded frame -->
-    <path
-        android:fillColor="#00000000"
-        android:strokeColor="#141F00"
-        android:strokeWidth="3"
-        android:pathData="M34,26 L74,26 Q82,26 82,34 L82,74 Q82,82 74,82 L34,82 Q26,82 26,74 L26,34 Q26,26 34,26 Z" />
-    <!-- Clean twin-peak outlined mountain -->
-    <path
-        android:fillColor="#00000000"
-        android:strokeColor="#141F00"
-        android:strokeWidth="3.2"
-        android:strokeLineCap="round"
-        android:strokeLineJoin="round"
-        android:pathData="M30,72 L47,48 L57,61 L65,51 L78,72" />
-    <!-- Minimalist Telegram paper plane in the upper sky -->
-    <path
-        android:fillColor="#141F00"
-        android:pathData="M67,35 L51,41.5 L56.5,43.8 L63.2,38.5 L58.4,44.8 L58.4,48.5 L61,46 L65,48.8 Z" />
+    <group
+        android:pivotX="54"
+        android:pivotY="54"
+        android:scaleX="0.66"
+        android:scaleY="0.66">
+        <!-- Minimalist rounded frame -->
+        <path
+            android:fillColor="#00000000"
+            android:strokeColor="#1D1633"
+            android:strokeWidth="3.6"
+            android:pathData="M34,26 L74,26 Q82,26 82,34 L82,74 Q82,82 74,82 L34,82 Q26,82 26,74 L26,34 Q26,26 34,26 Z" />
+        <!-- Clean twin-peak outlined mountain -->
+        <path
+            android:fillColor="#00000000"
+            android:strokeColor="#1D1633"
+            android:strokeWidth="3.8"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M30,72 L47,48 L57,61 L65,51 L78,72" />
+        <!-- Minimalist Telegram paper plane in the upper sky -->
+        <path
+            android:fillColor="#1D1633"
+            android:pathData="M67,35 L51,41.5 L56.5,43.8 L63.2,38.5 L58.4,44.8 L58.4,48.5 L61,46 L65,48.8 Z" />
+    </group>
 </vector>
