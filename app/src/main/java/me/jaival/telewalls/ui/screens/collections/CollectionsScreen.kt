@@ -88,6 +88,7 @@ import me.jaival.telewalls.viewmodel.WallpaperCollection
 
 import android.widget.Toast
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CollectionsScreen(
     viewModel: CollectionsViewModel,
