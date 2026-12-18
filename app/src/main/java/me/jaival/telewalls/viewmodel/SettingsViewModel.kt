@@ -35,6 +35,12 @@ class SettingsViewModel @Inject constructor(
     val hideCardDetails: StateFlow<Boolean> = settingsRepository.hideCardDetailsFlow
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), false)
 
+    val themeMode: StateFlow<String> = settingsRepository.themeModeFlow
+        .stateIn(viewModelScope, SharingStarted.Eagerly, "system")
+
+    val dynamicColor: StateFlow<Boolean> = settingsRepository.dynamicColorFlow
+        .stateIn(viewModelScope, SharingStarted.Eagerly, true)
+
     val hiddenCategories: StateFlow<Set<String>> = settingsRepository.hiddenCategoriesFlow
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptySet())
 
@@ -69,6 +75,18 @@ class SettingsViewModel @Inject constructor(
     fun setHideCardDetails(enabled: Boolean) {
         viewModelScope.launch {
             settingsRepository.setHideCardDetails(enabled)
+        }
+    }
+
+    fun setThemeMode(mode: String) {
+        viewModelScope.launch {
+            settingsRepository.setThemeMode(mode)
+        }
+    }
+
+    fun setDynamicColor(enabled: Boolean) {
+        viewModelScope.launch {
+            settingsRepository.setDynamicColor(enabled)
         }
     }
 

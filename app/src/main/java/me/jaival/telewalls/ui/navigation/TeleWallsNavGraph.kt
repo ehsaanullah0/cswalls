@@ -19,6 +19,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
+import androidx.compose.ui.input.nestedscroll.NestedScrollSource
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavHostController
@@ -163,10 +167,21 @@ fun TeleWallsNavGraph(
         ScreenRoutes.SETTINGS
     )
 
+    var isBottomBarVisible by remember { mutableStateOf(true) }
+    val bottomBarNestedScroll = remember {
+        object : NestedScrollConnection {
+            override fun onPreScroll(available: Offset, source: NestedScrollSource): Offset {
+                if (available.y < -8f) isBottomBarVisible = false
+                else if (available.y > 8f) isBottomBarVisible = true
+                return Offset.Zero
+            }
+        }
+    }
+
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
         bottomBar = {
-            if (showBottomBar) {
+            if (showBottomBar && isBottomBarVisible) {
                 AnimatedBottomBar(
                     currentRoute = currentRoute,
                     onNavigate = { route ->
@@ -192,6 +207,7 @@ fun TeleWallsNavGraph(
         Box(
             modifier = Modifier
                 .fillMaxSize()
+                .nestedScroll(bottomBarNestedScroll)
                 .padding(bottom = if (showBottomBar) 0.dp else innerPadding.calculateBottomPadding())
         ) {
             NavHost(

@@ -120,7 +120,13 @@ class DetailViewModel @Inject constructor(
         }
     }
 
-    fun applyWallpaper(target: WallpaperTarget) {
+    fun applyWallpaper(
+        target: WallpaperTarget,
+        brightness: Float = 0f,
+        saturation: Float = 1f,
+        blur: Float = 0f,
+        hue: Float = 0f
+    ) {
         val current = _wallpaper.value ?: return
         viewModelScope.launch {
             _applyState.value = WallpaperApplyState.Applying
@@ -152,7 +158,33 @@ class DetailViewModel @Inject constructor(
             if (imagePath.startsWith("/")) {
                 val file = File(imagePath)
                 if (file.exists()) {
-                    val result = wallpaperManagerHelper.setWallpaperFromFile(file, target)
+                    val fileToSet = if (brightness != 0f || saturation != 1f || blur > 0f || hue != 0f) {
+                        val src = android.graphics.BitmapFactory.decodeFile(file.absolutePath)
+                        if (src != null) {
+                            val out = android.graphics.Bitmap.createBitmap(src.width, src.height, android.graphics.Bitmap.Config.ARGB_8888)
+                            val canvas = android.graphics.Canvas(out)
+                            val cm = android.graphics.ColorMatrix().apply { setSaturation(saturation) }
+                            val bMatrix = android.graphics.ColorMatrix(
+                                floatArrayOf(
+                                    1f, 0f, 0f, 0f, brightness,
+                                    0f, 1f, 0f, 0f, brightness,
+                                    0f, 0f, 1f, 0f, brightness,
+                                    0f, 0f, 0f, 1f, 0f
+                                )
+                            )
+                            cm.postConcat(bMatrix)
+                            val paint = android.graphics.Paint().apply {
+                                colorFilter = android.graphics.ColorMatrixColorFilter(cm)
+                            }
+                            canvas.drawBitmap(src, 0f, 0f, paint)
+                            src.recycle()
+                            val adjFile = File(file.parentFile, "adjusted_${System.currentTimeMillis()}.jpg")
+                            adjFile.outputStream().use { out.compress(android.graphics.Bitmap.CompressFormat.JPEG, 95, it) }
+                            out.recycle()
+                            adjFile
+                        } else file
+                    } else file
+                    val result = wallpaperManagerHelper.setWallpaperFromFile(fileToSet, target)
                     _applyState.value = if (result.isSuccess) {
                         WallpaperApplyState.Success
                     } else {

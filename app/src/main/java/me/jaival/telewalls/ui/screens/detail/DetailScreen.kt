@@ -639,39 +639,6 @@ fun DetailScreen(
                         }
                     }
 
-                    // Palette Swatches
-                    if (currentWall.colors.isNotEmpty()) {
-                        Spacer(modifier = Modifier.height(12.dp))
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Text(
-                                text = "Palette:",
-                                style = MaterialTheme.typography.bodyMedium.copy(
-                                    color = Color.White.copy(alpha = 0.8f),
-                                    fontWeight = FontWeight.SemiBold,
-                                    fontSize = 14.sp
-                                )
-                            )
-                            Spacer(modifier = Modifier.width(10.dp))
-                            Row(
-                                modifier = Modifier.horizontalScroll(rememberScrollState()),
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(8.dp)
-                            ) {
-                                currentWall.colors.forEach { hex ->
-                                    val color = try { Color(android.graphics.Color.parseColor(hex)) } catch (e: Exception) { primaryColor }
-                                    Box(
-                                        modifier = Modifier
-                                            .size(28.dp)
-                                            .clip(CircleShape)
-                                            .background(color)
-                                            .border(1.5.dp, Color.White.copy(alpha = 0.45f), CircleShape)
-                                            .clickable { onColorClick(hex) }
-                                    )
-                                }
-                            }
-                        }
-                    }
-
                     Spacer(modifier = Modifier.height(16.dp))
 
                     // Apply Action Buttons
@@ -793,7 +760,7 @@ fun DetailScreen(
                     Button(
                         onClick = {
                             showApplyDialog = false
-                            viewModel.applyWallpaper(WallpaperTarget.HOME_SCREEN)
+                            viewModel.applyWallpaper(WallpaperTarget.HOME_SCREEN, adjBrightness, adjSaturation, adjBlur, adjHue)
                         },
                         modifier = Modifier.fillMaxWidth(),
                         colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.surfaceContainer)
@@ -804,7 +771,7 @@ fun DetailScreen(
                     Button(
                         onClick = {
                             showApplyDialog = false
-                            viewModel.applyWallpaper(WallpaperTarget.LOCK_SCREEN)
+                            viewModel.applyWallpaper(WallpaperTarget.LOCK_SCREEN, adjBrightness, adjSaturation, adjBlur, adjHue)
                         },
                         modifier = Modifier.fillMaxWidth(),
                         colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.surfaceContainer)
@@ -815,7 +782,7 @@ fun DetailScreen(
                     Button(
                         onClick = {
                             showApplyDialog = false
-                            viewModel.applyWallpaper(WallpaperTarget.BOTH)
+                            viewModel.applyWallpaper(WallpaperTarget.BOTH, adjBrightness, adjSaturation, adjBlur, adjHue)
                         },
                         modifier = Modifier.fillMaxWidth(),
                         colors = ButtonDefaults.buttonColors(containerColor = primaryColor)

@@ -181,6 +181,8 @@ fun SettingsScreen(
     val wallpaperType by settingsViewModel.wallpaperType.collectAsState()
     val reduceAnimations by settingsViewModel.reduceAnimations.collectAsState()
     val hideCardDetails by settingsViewModel.hideCardDetails.collectAsState()
+    val themeMode by settingsViewModel.themeMode.collectAsState()
+    val dynamicColor by settingsViewModel.dynamicColor.collectAsState()
     val hiddenCategories by settingsViewModel.hiddenCategories.collectAsState()
     val syncFavorites by settingsViewModel.syncFavorites.collectAsState()
     val allCategories by settingsViewModel.allCategories.collectAsState()
@@ -282,6 +284,30 @@ fun SettingsScreen(
                         )
 
                         // Option 2: Reduce animations toggle (default off)
+                        SettingItemRow(
+                            icon = Icons.Outlined.Animation,
+                            title = "Theme",
+                            subtitle = when (themeMode) {
+                                "light" -> "Light"
+                                "dark" -> "Dark"
+                                else -> "System Default"
+                            },
+                            onClick = {
+                                val next = when (themeMode) {
+                                    "system" -> "light"
+                                    "light" -> "dark"
+                                    else -> "system"
+                                }
+                                settingsViewModel.setThemeMode(next)
+                            }
+                        )
+                        SettingSwitchRow(
+                            icon = Icons.Outlined.Animation,
+                            title = "Dynamic Color",
+                            subtitle = "Use Material You wallpaper colors",
+                            checked = dynamicColor,
+                            onCheckedChange = { settingsViewModel.setDynamicColor(it) }
+                        )
                         SettingSwitchRow(
                             icon = Icons.Outlined.Animation,
                             title = "Reduce animations",

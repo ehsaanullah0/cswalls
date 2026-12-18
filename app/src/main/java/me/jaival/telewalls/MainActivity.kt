@@ -36,9 +36,21 @@ class MainActivity : ComponentActivity() {
         setContent {
             val reduceAnimations by settingsRepository.reduceAnimationsFlow.collectAsState(initial = false)
             val hideCardDetails by settingsRepository.hideCardDetailsFlow.collectAsState(initial = false)
+            val themeMode by settingsRepository.themeModeFlow.collectAsState(initial = "system")
+            val dynamicColor by settingsRepository.dynamicColorFlow.collectAsState(initial = true)
+            val isDark = when (themeMode) {
+                "light" -> false
+                "dark" -> true
+                else -> androidx.compose.foundation.isSystemInDarkTheme()
+            }
             val sharedUris by sharedUrisState.collectAsState()
 
-            TeleWallsTheme(reduceAnimations = reduceAnimations, hideCardDetails = hideCardDetails) {
+            TeleWallsTheme(
+                darkTheme = isDark,
+                dynamicColor = dynamicColor,
+                reduceAnimations = reduceAnimations,
+                hideCardDetails = hideCardDetails
+            ) {
                 Surface(
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background
