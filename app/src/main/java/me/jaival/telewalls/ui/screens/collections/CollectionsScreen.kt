@@ -35,6 +35,7 @@ import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.DragHandle
 import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.automirrored.filled.Send
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material.icons.filled.Menu
@@ -100,6 +101,8 @@ fun CollectionsScreen(
     var showManageSheet by remember { mutableStateOf(false) }
     var showConnectSheet by remember { mutableStateOf(false) }
     var showMenu by remember { mutableStateOf(false) }
+    var showExternalChannelsSheet by remember { mutableStateOf(false) }
+    val connectedChannelIds by viewModel.connectedChannelIds.collectAsState()
 
     val gridState = rememberLazyGridState()
     var isInitialTabOpen by remember { mutableStateOf(true) }
@@ -155,14 +158,22 @@ fun CollectionsScreen(
                     )
                 }
 
-                Box {
-                    IconButton(onClick = { showMenu = true }) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    IconButton(onClick = { showExternalChannelsSheet = true }) {
                         Icon(
-                            imageVector = Icons.Filled.Menu,
-                            contentDescription = "Collection Options",
-                            tint = MaterialTheme.colorScheme.onBackground
+                            imageVector = Icons.AutoMirrored.Filled.Send,
+                            contentDescription = "External Channels",
+                            tint = MaterialTheme.colorScheme.primary
                         )
                     }
+                    Box {
+                        IconButton(onClick = { showMenu = true }) {
+                            Icon(
+                                imageVector = Icons.Filled.Menu,
+                                contentDescription = "Collection Options",
+                                tint = MaterialTheme.colorScheme.onBackground
+                            )
+                        }
                     DropdownMenu(
                         expanded = showMenu,
                         onDismissRequest = { showMenu = false }
@@ -183,6 +194,7 @@ fun CollectionsScreen(
                                 showManageSheet = true
                             }
                         )
+                    }
                     }
                 }
             }
@@ -253,6 +265,114 @@ fun CollectionsScreen(
                     viewModel.clearChannelPreview()
                 }
             )
+        }
+
+        if (showExternalChannelsSheet) {
+            ModalBottomSheet(
+                onDismissRequest = { showExternalChannelsSheet = false },
+                containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+                shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp)
+            ) {
+                var customNames by remember { mutableStateOf<Map<Long, String>>(emptyMap()) }
+                var renamingId by remember { mutableStateOf<Long?>(null) }
+                var renameText by remember { mutableStateOf("") }
+
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 24.dp)
+                        .padding(bottom = 28.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            text = "External Channels",
+                            style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold)
+                        )
+                        TextButton(onClick = {
+                            showExternalChannelsSheet = false
+                            showConnectSheet = true
+                        }) {
+                            Icon(Icons.Filled.Add, contentDescription = null, modifier = Modifier.size(18.dp))
+                            Spacer(modifier = Modifier.width(4.dp))
+                            Text("Add More")
+                        }
+                    }
+
+                    if (connectedChannelIds.isEmpty()) {
+                        Text(
+                            text = "No external channels connected yet. Tap Add More to connect one.",
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    } else {
+                        connectedChannelIds.forEach { chatId ->
+                            Surface(
+                                shape = RoundedCornerShape(16.dp),
+                                color = MaterialTheme.colorScheme.surfaceContainer,
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                Row(
+                                    modifier = Modifier.padding(12.dp),
+                                    horizontalArrangement = Arrangement.SpaceBetween,
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    Text(
+                                        text = customNames[chatId] ?: "Channel $chatId",
+                                        style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
+                                        modifier = Modifier.weight(1f)
+                                    )
+                                    TextButton(onClick = { viewModel.syncExternalChannel(chatId) }) {
+                                        Text("Sync Now")
+                                    }
+                                    IconButton(onClick = {
+                                        renamingId = chatId
+                                        renameText = customNames[chatId] ?: ""
+                                    }) {
+                                        Icon(Icons.Filled.Edit, contentDescription = "Rename")
+                                    }
+                                    IconButton(onClick = { viewModel.removeExternalChannel(chatId) }) {
+                                        Icon(Icons.Filled.Delete, contentDescription = "Delete", tint = MaterialTheme.colorScheme.error)
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+
+                if (renamingId != null) {
+                    AlertDialog(
+                        onDismissRequest = { renamingId = null },
+                        title = { Text("Rename Channel") },
+                        text = {
+                            OutlinedTextField(
+                                value = renameText,
+                                onValueChange = { renameText = it },
+                                singleLine = true,
+                                label = { Text("Channel Name") }
+                            )
+                        },
+                        confirmButton = {
+                            Button(onClick = {
+                                val id = renamingId
+                                if (id != null && renameText.isNotBlank()) {
+                                    customNames = customNames + (id to renameText.trim())
+                                }
+                                renamingId = null
+                            }) {
+                                Text("Save")
+                            }
+                        },
+                        dismissButton = {
+                            TextButton(onClick = { renamingId = null }) { Text("Cancel") }
+                        }
+                    )
+                }
+            }
         }
     }
 }

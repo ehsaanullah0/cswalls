@@ -306,6 +306,32 @@ class AuthViewModel @Inject constructor(
         }
     }
 
+    fun connectExternalChannelAndComplete(linkOrUsername: String, onSuccess: () -> Unit) {
+        viewModelScope.launch {
+            _isLoading.value = true
+            _errorMessage.value = null
+            try {
+                val channel = telegramClient.resolveChannel(linkOrUsername)
+                authRepository.addConnectedChannel(channel.chatId)
+                authRepository.saveActiveChannelId(channel.chatId)
+                authRepository.setSetupCompleted(true)
+                onSuccess()
+                wallpaperRepository.syncWallpapersFromChannel(channel.chatId)
+            } catch (e: Exception) {
+                _errorMessage.value = e.message ?: "Could not connect channel"
+            } finally {
+                _isLoading.value = false
+            }
+        }
+    }
+
+    fun skipChannelSetupAndComplete(onSuccess: () -> Unit) {
+        viewModelScope.launch {
+            authRepository.setSetupCompleted(true)
+            onSuccess()
+        }
+    }
+
     fun logout() {
         viewModelScope.launch {
             telegramClient.logout()

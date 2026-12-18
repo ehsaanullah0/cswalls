@@ -211,5 +211,19 @@ class HomeViewModel @Inject constructor(
             onComplete(updatedCount)
         }
     }
+
+    fun connectExternalChannel(linkOrUsername: String, onComplete: (Boolean, String) -> Unit = { _, _ -> }) {
+        viewModelScope.launch {
+            try {
+                val channel = telegramClient.resolveChannel(linkOrUsername)
+                authRepository.addConnectedChannel(channel.chatId)
+                authRepository.saveActiveChannelId(channel.chatId)
+                wallpaperRepository.syncWallpapersFromChannel(channel.chatId)
+                onComplete(true, "Connected to ${channel.title}")
+            } catch (e: Exception) {
+                onComplete(false, e.message ?: "Could not connect channel")
+            }
+        }
+    }
 }
 

@@ -203,23 +203,25 @@ fun AnimatedWallpaperCard(
                 )
         )
 
-        // Top category pill badge
-        Box(
-            modifier = Modifier
-                .align(Alignment.TopStart)
-                .padding(10.dp)
-                .clip(CircleShape)
-                .background(MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.85f))
-                .padding(horizontal = 10.dp, vertical = 4.dp)
-        ) {
-            Text(
-                text = wallpaper.category,
-                style = MaterialTheme.typography.labelSmall.copy(
-                    color = MaterialTheme.colorScheme.onPrimaryContainer,
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 10.sp
+        // Top category pill badge (hidden when uncategorized)
+        if (wallpaper.category.isNotBlank() && !wallpaper.category.equals("Uncategorized", ignoreCase = true)) {
+            Box(
+                modifier = Modifier
+                    .align(Alignment.TopStart)
+                    .padding(10.dp)
+                    .clip(CircleShape)
+                    .background(MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.85f))
+                    .padding(horizontal = 10.dp, vertical = 4.dp)
+            ) {
+                Text(
+                    text = wallpaper.category,
+                    style = MaterialTheme.typography.labelSmall.copy(
+                        color = MaterialTheme.colorScheme.onPrimaryContainer,
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 10.sp
+                    )
                 )
-            )
+            }
         }
 
         // Top right: Selection checkmark badge or Favorite heart icon
@@ -254,8 +256,6 @@ fun AnimatedWallpaperCard(
                     .align(Alignment.TopEnd)
                     .padding(4.dp)
                     .size(36.dp)
-                    .clip(CircleShape)
-                    .background(MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.65f))
             ) {
                 Icon(
                     imageVector = if (wallpaper.isFavorite) Icons.Filled.Favorite else Icons.Outlined.FavoriteBorder,

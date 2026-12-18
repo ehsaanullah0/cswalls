@@ -25,7 +25,7 @@ class AppUpdateRepository @Inject constructor(
     private val gson: Gson
 ) {
     companion object {
-        private const val GITHUB_LATEST_RELEASE_URL = "https://api.github.com/repos/jaival-11/TeleWalls/releases/latest"
+        private const val GITHUB_LATEST_RELEASE_URL = "https://api.github.com/repos/ehsaanullah0/telewalls-revived/releases/latest"
     }
 
     suspend fun fetchLatestRelease(): AppReleaseInfo? = withContext(Dispatchers.IO) {
@@ -46,7 +46,7 @@ class AppUpdateRepository @Inject constructor(
             val jsonObject = gson.fromJson(jsonString, JsonObject::class.java)
 
             val tagName = jsonObject.get("tag_name")?.asString ?: return@withContext null
-            val htmlUrl = jsonObject.get("html_url")?.asString ?: "https://github.com/jaival-11/TeleWalls/releases"
+            val htmlUrl = jsonObject.get("html_url")?.asString ?: "https://github.com/ehsaanullah0/telewalls-revived/releases"
             val releaseNotes = jsonObject.get("body")?.asString ?: ""
 
             var apkDownloadUrl = ""
@@ -92,7 +92,7 @@ class AppUpdateRepository @Inject constructor(
             if (apkDownloadUrl.isBlank()) {
                 val cleanTag = tagName.trim()
                 val versionStr = cleanTag.removePrefix("v")
-                apkDownloadUrl = "https://github.com/jaival-11/TeleWalls/releases/download/$cleanTag/TeleWalls-$versionStr-universal.apk"
+                apkDownloadUrl = "https://github.com/ehsaanullah0/telewalls-revived/releases/download/$cleanTag/app-universal-release.apk"
             }
 
             AppReleaseInfo(

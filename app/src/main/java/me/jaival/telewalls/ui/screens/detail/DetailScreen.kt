@@ -40,6 +40,7 @@ import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.Wallpaper
 import androidx.compose.material.icons.outlined.FavoriteBorder
@@ -691,6 +692,72 @@ fun DetailScreen(
                             } else {
                                 Icon(imageVector = Icons.Filled.Download, contentDescription = "Download", tint = Color.White)
                             }
+                        }
+
+                        var showAdjustmentsDialog by remember { mutableStateOf(false) }
+                        var adjBrightness by remember { mutableStateOf(0f) }
+                        var adjSaturation by remember { mutableStateOf(1f) }
+                        var adjBlur by remember { mutableStateOf(0f) }
+                        var adjHue by remember { mutableStateOf(0f) }
+
+                        IconButton(
+                            onClick = { showAdjustmentsDialog = true },
+                            modifier = Modifier
+                                .size(52.dp)
+                                .clip(CircleShape)
+                                .background(MaterialTheme.colorScheme.surfaceContainer)
+                        ) {
+                            Icon(imageVector = Icons.Filled.Edit, contentDescription = "Adjust Wallpaper", tint = Color.White)
+                        }
+
+                        if (showAdjustmentsDialog) {
+                            AlertDialog(
+                                onDismissRequest = { showAdjustmentsDialog = false },
+                                title = { Text("Adjustments", fontWeight = FontWeight.Bold) },
+                                text = {
+                                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                        Text("Brightness: ${adjBrightness.toInt()}", style = MaterialTheme.typography.labelMedium)
+                                        androidx.compose.material3.Slider(
+                                            value = adjBrightness,
+                                            onValueChange = { adjBrightness = it },
+                                            valueRange = -100f..100f
+                                        )
+                                        Text("Saturation: ${String.format("%.2f", adjSaturation)}", style = MaterialTheme.typography.labelMedium)
+                                        androidx.compose.material3.Slider(
+                                            value = adjSaturation,
+                                            onValueChange = { adjSaturation = it },
+                                            valueRange = 0f..2f
+                                        )
+                                        Text("Blur: ${adjBlur.toInt()} dp", style = MaterialTheme.typography.labelMedium)
+                                        androidx.compose.material3.Slider(
+                                            value = adjBlur,
+                                            onValueChange = { adjBlur = it },
+                                            valueRange = 0f..25f
+                                        )
+                                        Text("Hue: ${adjHue.toInt()}°", style = MaterialTheme.typography.labelMedium)
+                                        androidx.compose.material3.Slider(
+                                            value = adjHue,
+                                            onValueChange = { adjHue = it },
+                                            valueRange = -180f..180f
+                                        )
+                                    }
+                                },
+                                confirmButton = {
+                                    Button(onClick = { showAdjustmentsDialog = false }) {
+                                        Text("Done")
+                                    }
+                                },
+                                dismissButton = {
+                                    TextButton(onClick = {
+                                        adjBrightness = 0f
+                                        adjSaturation = 1f
+                                        adjBlur = 0f
+                                        adjHue = 0f
+                                    }) {
+                                        Text("Reset")
+                                    }
+                                }
+                            )
                         }
                     }
                 }

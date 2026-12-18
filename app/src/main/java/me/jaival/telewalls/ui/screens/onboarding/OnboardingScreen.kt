@@ -675,6 +675,48 @@ fun OnboardingScreen(
                                     Text("Complete Setup & Enter TeleWalls", fontWeight = FontWeight.Bold, fontSize = 16.sp)
                                 }
                             }
+
+                            Spacer(modifier = Modifier.height(16.dp))
+
+                            Text(
+                                text = "Connect External Channel (Revived Feature)",
+                                style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                                color = primaryColor
+                            )
+                            var externalChannelInput by remember { mutableStateOf("") }
+                            OutlinedTextField(
+                                value = externalChannelInput,
+                                onValueChange = { externalChannelInput = it },
+                                label = { Text("t.me/channel or @username") },
+                                singleLine = true,
+                                modifier = Modifier.fillMaxWidth(),
+                                shape = RoundedCornerShape(16.dp),
+                                colors = fieldColors
+                            )
+                            OutlinedButton(
+                                onClick = {
+                                    if (externalChannelInput.isNotBlank()) {
+                                        viewModel.connectExternalChannelAndComplete(externalChannelInput, onComplete)
+                                    }
+                                },
+                                enabled = externalChannelInput.isNotBlank() && !isLoading,
+                                modifier = Modifier.fillMaxWidth().height(48.dp),
+                                shape = RoundedCornerShape(24.dp)
+                            ) {
+                                Text("Connect External Channel & Enter", fontWeight = FontWeight.SemiBold)
+                            }
+
+                            TextButton(
+                                onClick = { viewModel.skipChannelSetupAndComplete(onComplete) },
+                                enabled = !isLoading,
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                Text(
+                                    text = "Skip Creating Own Channel",
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    fontWeight = FontWeight.Medium
+                                )
+                            }
                         }
                     }
                 }

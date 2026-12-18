@@ -130,7 +130,7 @@ fun DeveloperShowcaseScreen(
                 )
 
                 ShowcaseProjectCard(
-                    title = "CS Talks (@cstalks)",
+                    title = "CS Talks (@csehsaantalk)",
                     subtitle = "Community Telegram channel for tech, open-source releases, updates, and curated resources.",
                     icon = Icons.Filled.Send
                 )

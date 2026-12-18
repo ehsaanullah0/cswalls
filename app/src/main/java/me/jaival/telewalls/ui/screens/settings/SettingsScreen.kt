@@ -374,9 +374,9 @@ fun SettingsScreen(
                         SettingItemRow(
                             icon = TelegramIcon,
                             title = "Join us on Telegram",
-                            subtitle = "t.me/cstalks",
+                            subtitle = "t.me/csehsaantalk",
                             onClick = {
-                                openUrl(context, "https://t.me/cstalks")
+                                openUrl(context, "https://t.me/csehsaantalk")
                             }
                         )
 

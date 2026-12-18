@@ -97,6 +97,8 @@ fun HomeScreen(
     val primaryColor = MaterialTheme.colorScheme.primary
 
     var showMassUploadDialog by remember { mutableStateOf(false) }
+    var showAddChannelDialog by remember { mutableStateOf(false) }
+    var showWelcomeNote by remember { mutableStateOf(true) }
     var selectedWallpaperIds by remember { mutableStateOf(setOf<String>()) }
     var showBatchEditDialog by remember { mutableStateOf(false) }
     var showDeleteConfirmationDialog by remember { mutableStateOf(false) }
@@ -327,6 +329,50 @@ fun HomeScreen(
 
                 Spacer(modifier = Modifier.height(12.dp))
 
+                if (showWelcomeNote) {
+                    Surface(
+                        shape = RoundedCornerShape(20.dp),
+                        color = MaterialTheme.colorScheme.surfaceContainerLow,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 16.dp, vertical = 4.dp)
+                    ) {
+                        Column(
+                            modifier = Modifier.padding(16.dp),
+                            verticalArrangement = Arrangement.spacedBy(10.dp)
+                        ) {
+                            Text(
+                                text = "Welcome to TeleWalls Revived. Add cswalls channel to get free 600+ 4K wallpapers or add your own",
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurface
+                            )
+                            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                                Button(
+                                    onClick = {
+                                        viewModel.connectExternalChannel("cswalls") { ok, msg ->
+                                            android.widget.Toast.makeText(context, msg, android.widget.Toast.LENGTH_SHORT).show()
+                                            if (ok) showWelcomeNote = false
+                                        }
+                                    },
+                                    shape = RoundedCornerShape(14.dp)
+                                ) {
+                                    Text("cswalls", fontWeight = FontWeight.Bold)
+                                }
+                                OutlinedButton(
+                                    onClick = {
+                                        showWelcomeNote = false
+                                        showAddChannelDialog = true
+                                    },
+                                    shape = RoundedCornerShape(14.dp)
+                                ) {
+                                    Text("Add Your Own")
+                                }
+                            }
+                        }
+                    }
+                    Spacer(modifier = Modifier.height(8.dp))
+                }
+
                 // Wallpaper Staggered Grid
                 if (isRefreshing && wallpapers.isEmpty()) {
                     LazyVerticalGrid(
@@ -407,7 +453,8 @@ fun HomeScreen(
                     onMultiUploadClick = {
                         onMultiUploadClick()
                         showMassUploadDialog = true
-                    }
+                    },
+                    onAddChannelClick = { showAddChannelDialog = true }
                 )
             }
 
@@ -415,6 +462,57 @@ fun HomeScreen(
                 MassUploadDialog(
                     categories = categories,
                     onDismissRequest = { showMassUploadDialog = false }
+                )
+            }
+
+            if (showAddChannelDialog) {
+                var channelInput by remember { mutableStateOf("") }
+                var isConnecting by remember { mutableStateOf(false) }
+                AlertDialog(
+                    onDismissRequest = { if (!isConnecting) showAddChannelDialog = false },
+                    title = { Text("Add Telegram Channel", fontWeight = FontWeight.Bold) },
+                    text = {
+                        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                            Text(
+                                text = "Paste a t.me link or enter a public channel @username.",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                            OutlinedTextField(
+                                value = channelInput,
+                                onValueChange = { channelInput = it },
+                                placeholder = { Text("t.me/channel or @username") },
+                                singleLine = true,
+                                modifier = Modifier.fillMaxWidth(),
+                                shape = RoundedCornerShape(14.dp)
+                            )
+                        }
+                    },
+                    confirmButton = {
+                        Button(
+                            onClick = {
+                                if (channelInput.isNotBlank()) {
+                                    isConnecting = true
+                                    viewModel.connectExternalChannel(channelInput) { ok, msg ->
+                                        isConnecting = false
+                                        android.widget.Toast.makeText(context, msg, android.widget.Toast.LENGTH_SHORT).show()
+                                        if (ok) showAddChannelDialog = false
+                                    }
+                                }
+                            },
+                            enabled = channelInput.isNotBlank() && !isConnecting
+                        ) {
+                            Text(if (isConnecting) "Connecting..." else "Add Channel")
+                        }
+                    },
+                    dismissButton = {
+                        TextButton(
+                            onClick = { showAddChannelDialog = false },
+                            enabled = !isConnecting
+                        ) {
+                            Text("Cancel")
+                        }
+                    }
                 )
             }
 

@@ -154,6 +154,26 @@ class CollectionsViewModel @Inject constructor(
         _channelPreviewState.value = ChannelPreviewState()
     }
 
+    val connectedChannelIds: StateFlow<Set<Long>> = authRepository.connectedChannelIdsFlow
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptySet())
+
+    fun syncExternalChannel(chatId: Long) {
+        viewModelScope.launch {
+            val result = wallpaperRepository.syncWallpapersFromChannel(chatId)
+            _toastEvent.emit(
+                if (result.isSuccess) "Synced ${result.getOrDefault(0)} wallpapers"
+                else "Sync failed"
+            )
+        }
+    }
+
+    fun removeExternalChannel(chatId: Long) {
+        viewModelScope.launch {
+            authRepository.removeConnectedChannel(chatId)
+            _toastEvent.emit("Channel removed")
+        }
+    }
+
     fun renameCategory(oldName: String, newName: String) {
         viewModelScope.launch {
             val success = wallpaperRepository.renameCategory(oldName, newName)
