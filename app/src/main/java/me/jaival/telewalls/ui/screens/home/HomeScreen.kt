@@ -1,5 +1,7 @@
 package me.jaival.telewalls.ui.screens.home
 
+import androidx.compose.ui.input.nestedscroll.nestedScroll
+
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
@@ -208,7 +210,7 @@ fun HomeScreen(
             Column(
                 modifier = Modifier
                     .fillMaxSize()
-                    .androidx.compose.ui.input.nestedscroll.nestedScroll(headerNestedScroll)
+                    .nestedScroll(headerNestedScroll)
             ) {
                 if (isSelectionMode) {
                     BatchSelectionHeader(
