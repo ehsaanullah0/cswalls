@@ -121,6 +121,11 @@ fun DetailScreen(
     val tertiaryColor = MaterialTheme.colorScheme.tertiary
 
     var showApplyDialog by remember { mutableStateOf(false) }
+    var showAdjustmentsDialog by remember { mutableStateOf(false) }
+    var adjBrightness by remember { mutableStateOf(0f) }
+    var adjSaturation by remember { mutableStateOf(1f) }
+    var adjBlur by remember { mutableStateOf(0f) }
+    var adjHue by remember { mutableStateOf(0f) }
     var showDeleteConfirmationDialog by remember { mutableStateOf(false) }
 
     var showEditMetadataDialog by remember { mutableStateOf(false) }
@@ -354,13 +359,29 @@ fun DetailScreen(
                     }
                 } else if (imageModel != null) {
                     Box(modifier = Modifier.fillMaxSize()) {
+                        val cm = androidx.compose.ui.graphics.ColorMatrix().apply {
+                            setToSaturation(adjSaturation)
+                        }
+                        val b = adjBrightness
+                        val brightnessMatrix = androidx.compose.ui.graphics.ColorMatrix(
+                            floatArrayOf(
+                                1f, 0f, 0f, 0f, b,
+                                0f, 1f, 0f, 0f, b,
+                                0f, 0f, 1f, 0f, b,
+                                0f, 0f, 0f, 1f, 0f
+                            )
+                        )
+                        cm.timesAssign(brightnessMatrix)
                         AsyncImage(
                             model = ImageRequest.Builder(context)
                                 .data(imageModel)
                                 .size(coil.size.Size.ORIGINAL)
                                 .build(),
                             contentDescription = currentWall.title,
-                            modifier = Modifier.fillMaxSize(),
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .then(if (adjBlur > 0f) Modifier.blur(adjBlur.dp) else Modifier),
+                            colorFilter = androidx.compose.ui.graphics.ColorFilter.colorMatrix(cm),
                             contentScale = ContentScale.Fit,
                             onSuccess = { state ->
                                 val w = state.result.drawable.intrinsicWidth
@@ -693,12 +714,6 @@ fun DetailScreen(
                                 Icon(imageVector = Icons.Filled.Download, contentDescription = "Download", tint = Color.White)
                             }
                         }
-
-                        var showAdjustmentsDialog by remember { mutableStateOf(false) }
-                        var adjBrightness by remember { mutableStateOf(0f) }
-                        var adjSaturation by remember { mutableStateOf(1f) }
-                        var adjBlur by remember { mutableStateOf(0f) }
-                        var adjHue by remember { mutableStateOf(0f) }
 
                         IconButton(
                             onClick = { showAdjustmentsDialog = true },

@@ -34,6 +34,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Clear
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Sync
 import androidx.compose.material.icons.filled.CloudDone
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.CircularProgressIndicator
@@ -102,7 +104,8 @@ fun HomeScreen(
 
     var showMassUploadDialog by remember { mutableStateOf(false) }
     var showAddChannelDialog by remember { mutableStateOf(false) }
-    var showWelcomeNote by remember { mutableStateOf(true) }
+    var showSearchDialog by remember { mutableStateOf(false) }
+    val hasDismissedWelcome by viewModel.hasDismissedWelcome.collectAsState()
     var selectedWallpaperIds by remember { mutableStateOf(setOf<String>()) }
     var showBatchEditDialog by remember { mutableStateOf(false) }
     var showDeleteConfirmationDialog by remember { mutableStateOf(false) }
@@ -234,90 +237,37 @@ fun HomeScreen(
                             )
                         }
 
-                        // Vault Sync Status Indicator
-                        Box(
-                            modifier = Modifier
-                                .clip(CircleShape)
-                                .background(MaterialTheme.colorScheme.surfaceContainer)
-                                .clickable { viewModel.reindexChannel() }
-                                .padding(horizontal = 12.dp, vertical = 6.dp)
+                        // Top-right Search & Sync Icons
+                        Row(
+                            horizontalArrangement = Arrangement.spacedBy(4.dp),
+                            verticalAlignment = Alignment.CenterVertically
                         ) {
-                            Row(verticalAlignment = Alignment.CenterVertically) {
+                            IconButton(onClick = { showSearchDialog = true }) {
+                                Icon(
+                                    imageVector = Icons.Filled.Search,
+                                    contentDescription = "Search titles",
+                                    tint = primaryColor
+                                )
+                            }
+                            IconButton(onClick = { viewModel.reindexChannel() }) {
                                 if (isRefreshing) {
                                     CircularProgressIndicator(
-                                        modifier = Modifier.size(14.dp),
+                                        modifier = Modifier.size(20.dp),
                                         color = primaryColor,
                                         strokeWidth = 2.dp
                                     )
                                 } else {
                                     Icon(
-                                        imageVector = Icons.Filled.CloudDone,
-                                        contentDescription = "Reindex from channel",
-                                        tint = primaryColor,
-                                        modifier = Modifier.size(16.dp)
+                                        imageVector = Icons.Filled.Sync,
+                                        contentDescription = "Sync from channel",
+                                        tint = primaryColor
                                     )
                                 }
-                                Spacer(modifier = Modifier.width(6.dp))
-                                Text(
-                                    text = if (isRefreshing) "Reindexing..." else "Telegram",
-                                    style = MaterialTheme.typography.labelSmall.copy(
-                                        color = MaterialTheme.colorScheme.onSurface,
-                                        fontSize = 11.sp
-                                    )
-                                )
                             }
                         }
                     }
 
-                    // Search Bar
-                    OutlinedTextField(
-                        value = searchQuery,
-                        onValueChange = {
-                            onSearchQueryChange(it)
-                            viewModel.updateSearchQuery(it)
-                        },
-                        placeholder = {
-                            Text(
-                                text = "Search titles",
-                                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
-                                fontSize = 14.sp
-                            )
-                        },
-                        leadingIcon = {
-                            Icon(
-                                imageVector = Icons.Filled.Search,
-                                contentDescription = "Search",
-                                tint = primaryColor
-                            )
-                        },
-                        trailingIcon = {
-                            if (searchQuery.isNotEmpty()) {
-                                IconButton(onClick = {
-                                    onSearchQueryChange("")
-                                    viewModel.updateSearchQuery("")
-                                }) {
-                                    Icon(
-                                        imageVector = Icons.Filled.Clear,
-                                        contentDescription = "Clear search",
-                                        tint = MaterialTheme.colorScheme.onSurfaceVariant
-                                    )
-                                }
-                            }
-                        },
-                        singleLine = true,
-                        shape = RoundedCornerShape(24.dp),
-                        colors = OutlinedTextFieldDefaults.colors(
-                            focusedContainerColor = MaterialTheme.colorScheme.surfaceContainer,
-                            unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainer,
-                            focusedBorderColor = primaryColor,
-                            unfocusedBorderColor = MaterialTheme.colorScheme.outlineVariant,
-                            focusedTextColor = MaterialTheme.colorScheme.onSurface,
-                            unfocusedTextColor = MaterialTheme.colorScheme.onSurface
-                        ),
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 16.dp, vertical = 6.dp)
-                    )
+                    Spacer(modifier = Modifier.height(6.dp))
 
                     // Category Chips Bar
                     val availableCategories = remember(categories) {
@@ -333,7 +283,7 @@ fun HomeScreen(
 
                 Spacer(modifier = Modifier.height(12.dp))
 
-                if (showWelcomeNote) {
+                if (!hasDismissedWelcome) {
                     Surface(
                         shape = RoundedCornerShape(20.dp),
                         color = MaterialTheme.colorScheme.surfaceContainerLow,
@@ -341,35 +291,51 @@ fun HomeScreen(
                             .fillMaxWidth()
                             .padding(horizontal = 16.dp, vertical = 4.dp)
                     ) {
-                        Column(
-                            modifier = Modifier.padding(16.dp),
-                            verticalArrangement = Arrangement.spacedBy(10.dp)
-                        ) {
-                            Text(
-                                text = "Welcome to TeleWalls Revived. Add cswalls channel to get free 600+ 4K wallpapers or add your own",
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = MaterialTheme.colorScheme.onSurface
-                            )
-                            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                                Button(
-                                    onClick = {
-                                        viewModel.connectExternalChannel("cswalls") { ok, msg ->
-                                            android.widget.Toast.makeText(context, msg, android.widget.Toast.LENGTH_SHORT).show()
-                                            if (ok) showWelcomeNote = false
-                                        }
-                                    },
-                                    shape = RoundedCornerShape(14.dp)
-                                ) {
-                                    Text("cswalls", fontWeight = FontWeight.Bold)
-                                }
-                                OutlinedButton(
-                                    onClick = {
-                                        showWelcomeNote = false
-                                        showAddChannelDialog = true
-                                    },
-                                    shape = RoundedCornerShape(14.dp)
-                                ) {
-                                    Text("Add Your Own")
+                        Box(modifier = Modifier.fillMaxWidth()) {
+                            IconButton(
+                                onClick = { viewModel.dismissWelcomeNote() },
+                                modifier = Modifier
+                                    .align(Alignment.TopEnd)
+                                    .padding(4.dp)
+                                    .size(28.dp)
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Filled.Close,
+                                    contentDescription = "Dismiss",
+                                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    modifier = Modifier.size(16.dp)
+                                )
+                            }
+                            Column(
+                                modifier = Modifier.padding(16.dp).padding(end = 24.dp),
+                                verticalArrangement = Arrangement.spacedBy(10.dp)
+                            ) {
+                                Text(
+                                    text = "Welcome to TeleWalls Revived. Add cswalls channel to get free 600+ 4K wallpapers or add your own",
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = MaterialTheme.colorScheme.onSurface
+                                )
+                                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                                    Button(
+                                        onClick = {
+                                            viewModel.connectExternalChannel("cswalls") { ok, msg ->
+                                                android.widget.Toast.makeText(context, msg, android.widget.Toast.LENGTH_SHORT).show()
+                                                if (ok) viewModel.dismissWelcomeNote()
+                                            }
+                                        },
+                                        shape = RoundedCornerShape(14.dp)
+                                    ) {
+                                        Text("cswalls", fontWeight = FontWeight.Bold)
+                                    }
+                                    OutlinedButton(
+                                        onClick = {
+                                            viewModel.dismissWelcomeNote()
+                                            showAddChannelDialog = true
+                                        },
+                                        shape = RoundedCornerShape(14.dp)
+                                    ) {
+                                        Text("Add Your Own")
+                                    }
                                 }
                             }
                         }
@@ -466,6 +432,41 @@ fun HomeScreen(
                 MassUploadDialog(
                     categories = categories,
                     onDismissRequest = { showMassUploadDialog = false }
+                )
+            }
+
+            if (showSearchDialog) {
+                AlertDialog(
+                    onDismissRequest = { showSearchDialog = false },
+                    title = { Text("Search Wallpapers", fontWeight = FontWeight.Bold) },
+                    text = {
+                        OutlinedTextField(
+                            value = searchQuery,
+                            onValueChange = {
+                                onSearchQueryChange(it)
+                                viewModel.updateSearchQuery(it)
+                            },
+                            placeholder = { Text("Search titles") },
+                            singleLine = true,
+                            modifier = Modifier.fillMaxWidth(),
+                            shape = RoundedCornerShape(14.dp)
+                        )
+                    },
+                    confirmButton = {
+                        Button(onClick = { showSearchDialog = false }) {
+                            Text("Done")
+                        }
+                    },
+                    dismissButton = {
+                        if (searchQuery.isNotEmpty()) {
+                            TextButton(onClick = {
+                                onSearchQueryChange("")
+                                viewModel.updateSearchQuery("")
+                            }) {
+                                Text("Clear")
+                            }
+                        }
+                    }
                 )
             }
 

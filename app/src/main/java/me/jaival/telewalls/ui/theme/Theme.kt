@@ -18,6 +18,7 @@ import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowCompat
 
 val LocalReduceAnimations = staticCompositionLocalOf { false }
+val LocalHideCardDetails = staticCompositionLocalOf { false }
 
 private val DarkMonetColorScheme = darkColorScheme(
     primary = MonetPrimary80,
@@ -72,6 +73,7 @@ fun TeleWallsTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
     dynamicColor: Boolean = true,
     reduceAnimations: Boolean = false,
+    hideCardDetails: Boolean = false,
     content: @Composable () -> Unit
 ) {
     val context = LocalContext.current
@@ -93,7 +95,10 @@ fun TeleWallsTheme(
         }
     }
 
-    CompositionLocalProvider(LocalReduceAnimations provides reduceAnimations) {
+    CompositionLocalProvider(
+        LocalReduceAnimations provides reduceAnimations,
+        LocalHideCardDetails provides hideCardDetails
+    ) {
         MaterialTheme(
             colorScheme = colorScheme,
             typography = Typography,

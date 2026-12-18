@@ -32,6 +32,9 @@ class SettingsViewModel @Inject constructor(
     val reduceAnimations: StateFlow<Boolean> = settingsRepository.reduceAnimationsFlow
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), false)
 
+    val hideCardDetails: StateFlow<Boolean> = settingsRepository.hideCardDetailsFlow
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), false)
+
     val hiddenCategories: StateFlow<Set<String>> = settingsRepository.hiddenCategoriesFlow
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptySet())
 
@@ -60,6 +63,12 @@ class SettingsViewModel @Inject constructor(
     fun setReduceAnimations(enabled: Boolean) {
         viewModelScope.launch {
             settingsRepository.setReduceAnimations(enabled)
+        }
+    }
+
+    fun setHideCardDetails(enabled: Boolean) {
+        viewModelScope.launch {
+            settingsRepository.setHideCardDetails(enabled)
         }
     }
 

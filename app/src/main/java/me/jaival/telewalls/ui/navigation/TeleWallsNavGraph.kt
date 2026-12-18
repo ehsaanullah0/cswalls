@@ -192,17 +192,24 @@ fun TeleWallsNavGraph(
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(bottom = if (showBottomBar) innerPadding.calculateBottomPadding() else innerPadding.calculateBottomPadding())
+                .padding(bottom = if (showBottomBar) 0.dp else innerPadding.calculateBottomPadding())
         ) {
             NavHost(
                 navController = navController,
-                startDestination = ScreenRoutes.DEVELOPER_SHOWCASE,
+                startDestination = if (authViewModel.hasSeenShowcase.collectAsState().value != true) {
+                    ScreenRoutes.DEVELOPER_SHOWCASE
+                } else if (isSetupCompleted) {
+                    ScreenRoutes.homeRoute()
+                } else {
+                    ScreenRoutes.ONBOARDING
+                },
                 enterTransition = { fadeIn(animationSpec = tween(300)) },
                 exitTransition = { fadeOut(animationSpec = tween(300)) }
             ) {
                 composable(ScreenRoutes.DEVELOPER_SHOWCASE) {
                     DeveloperShowcaseScreen(
                         onContinue = {
+                            authViewModel.markShowcaseSeen()
                             val next = if (isSetupCompleted) ScreenRoutes.homeRoute() else ScreenRoutes.ONBOARDING
                             navController.navigate(next) {
                                 popUpTo(ScreenRoutes.DEVELOPER_SHOWCASE) { inclusive = true }

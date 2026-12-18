@@ -30,6 +30,8 @@ class AuthRepository @Inject constructor(
         private val USER_NAME_KEY = stringPreferencesKey("telegram_user_name")
         private val PROFILE_PHOTO_PATH_KEY = stringPreferencesKey("telegram_profile_photo_path")
         private val CONNECTED_CHANNEL_IDS_KEY = stringPreferencesKey("connected_channel_ids")
+        private val HAS_SEEN_SHOWCASE_KEY = booleanPreferencesKey("has_seen_showcase")
+        private val HAS_DISMISSED_WELCOME_KEY = booleanPreferencesKey("has_dismissed_welcome")
     }
 
     val isSetupCompletedFlow: Flow<Boolean> = context.dataStore.data.map { prefs ->
@@ -105,6 +107,22 @@ class AuthRepository @Inject constructor(
         context.dataStore.edit { prefs ->
             prefs[PROFILE_PHOTO_PATH_KEY] = path
         }
+    }
+
+    val hasSeenShowcaseFlow: Flow<Boolean> = context.dataStore.data.map { prefs ->
+        prefs[HAS_SEEN_SHOWCASE_KEY] ?: false
+    }
+
+    val hasDismissedWelcomeFlow: Flow<Boolean> = context.dataStore.data.map { prefs ->
+        prefs[HAS_DISMISSED_WELCOME_KEY] ?: false
+    }
+
+    suspend fun markShowcaseSeen() {
+        context.dataStore.edit { prefs -> prefs[HAS_SEEN_SHOWCASE_KEY] = true }
+    }
+
+    suspend fun dismissWelcomeNote() {
+        context.dataStore.edit { prefs -> prefs[HAS_DISMISSED_WELCOME_KEY] = true }
     }
 
     suspend fun addConnectedChannel(channelId: Long) {

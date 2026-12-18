@@ -35,9 +35,10 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             val reduceAnimations by settingsRepository.reduceAnimationsFlow.collectAsState(initial = false)
+            val hideCardDetails by settingsRepository.hideCardDetailsFlow.collectAsState(initial = false)
             val sharedUris by sharedUrisState.collectAsState()
 
-            TeleWallsTheme(reduceAnimations = reduceAnimations) {
+            TeleWallsTheme(reduceAnimations = reduceAnimations, hideCardDetails = hideCardDetails) {
                 Surface(
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background

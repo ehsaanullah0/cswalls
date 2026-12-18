@@ -59,6 +59,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import me.jaival.telewalls.core.util.ImageUtils
 import me.jaival.telewalls.data.repository.Wallpaper
+import me.jaival.telewalls.ui.theme.LocalHideCardDetails
 import me.jaival.telewalls.ui.theme.LocalReduceAnimations
 
 @OptIn(ExperimentalFoundationApi::class)
@@ -267,7 +268,7 @@ fun AnimatedWallpaperCard(
         }
 
         // Bottom text info
-        AnimatedVisibility(
+        if (!LocalHideCardDetails.current) AnimatedVisibility(
             visible = visible || reduceAnimations,
             enter = if (reduceAnimations) fadeIn(animationSpec = snap()) else (slideInVertically(initialOffsetY = { it }) + fadeIn()),
             modifier = Modifier

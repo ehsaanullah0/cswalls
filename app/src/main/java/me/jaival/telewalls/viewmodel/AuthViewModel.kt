@@ -31,6 +31,13 @@ class AuthViewModel @Inject constructor(
     val isSetupCompleted: StateFlow<Boolean?> = authRepository.isSetupCompletedFlow
         .stateIn(viewModelScope, SharingStarted.Eagerly, null)
 
+    val hasSeenShowcase: StateFlow<Boolean?> = authRepository.hasSeenShowcaseFlow
+        .stateIn(viewModelScope, SharingStarted.Eagerly, null)
+
+    fun markShowcaseSeen() {
+        viewModelScope.launch { authRepository.markShowcaseSeen() }
+    }
+
     val phoneNumber: StateFlow<String?> = authRepository.phoneNumberFlow
         .stateIn(viewModelScope, SharingStarted.Eagerly, null)
 

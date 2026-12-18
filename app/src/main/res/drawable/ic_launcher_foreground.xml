@@ -4,16 +4,22 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- Minimal outlined mountain -->
+    <!-- Minimalist rounded frame -->
     <path
         android:fillColor="#00000000"
-        android:strokeColor="#111A00"
-        android:strokeWidth="3.5"
+        android:strokeColor="#141F00"
+        android:strokeWidth="3"
+        android:pathData="M34,26 L74,26 Q82,26 82,34 L82,74 Q82,82 74,82 L34,82 Q26,82 26,74 L26,34 Q26,26 34,26 Z" />
+    <!-- Clean twin-peak outlined mountain -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#141F00"
+        android:strokeWidth="3.2"
         android:strokeLineCap="round"
         android:strokeLineJoin="round"
-        android:pathData="M24,74 L46,42 L58,58 L67,46 L84,74 Z" />
-    <!-- Small minimal Telegram paper plane in the middle/above peak -->
+        android:pathData="M30,72 L47,48 L57,61 L65,51 L78,72" />
+    <!-- Minimalist Telegram paper plane in the upper sky -->
     <path
-        android:fillColor="#111A00"
-        android:pathData="M62,32 L46,38.5 L51.5,41 L58.5,35.5 L53.5,42 L53.5,46 L56,43.5 L60,46.5 Z" />
+        android:fillColor="#141F00"
+        android:pathData="M67,35 L51,41.5 L56.5,43.8 L63.2,38.5 L58.4,44.8 L58.4,48.5 L61,46 L65,48.8 Z" />
 </vector>

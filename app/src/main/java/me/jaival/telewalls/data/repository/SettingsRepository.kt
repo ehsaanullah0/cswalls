@@ -31,6 +31,7 @@ class SettingsRepository @Inject constructor(
     companion object {
         private val WALLPAPER_TYPE_KEY = stringPreferencesKey("wallpaper_type_filter")
         private val REDUCE_ANIMATIONS_KEY = booleanPreferencesKey("reduce_animations")
+        private val HIDE_CARD_DETAILS_KEY = booleanPreferencesKey("hide_card_details")
         private val HIDDEN_CATEGORIES_KEY = stringSetPreferencesKey("hidden_categories")
         private val SYNC_FAVORITES_KEY = booleanPreferencesKey("sync_favorites")
         private val LAST_UPDATE_CHECK_TIME_KEY = longPreferencesKey("last_update_check_time_ms")
@@ -60,6 +61,10 @@ class SettingsRepository @Inject constructor(
         prefs[REDUCE_ANIMATIONS_KEY] ?: false
     }
 
+    val hideCardDetailsFlow: Flow<Boolean> = context.settingsDataStore.data.map { prefs ->
+        prefs[HIDE_CARD_DETAILS_KEY] ?: false
+    }
+
     val hiddenCategoriesFlow: Flow<Set<String>> = context.settingsDataStore.data.map { prefs ->
         prefs[HIDDEN_CATEGORIES_KEY] ?: emptySet()
     }
@@ -77,6 +82,12 @@ class SettingsRepository @Inject constructor(
     suspend fun setReduceAnimations(enabled: Boolean) {
         context.settingsDataStore.edit { prefs ->
             prefs[REDUCE_ANIMATIONS_KEY] = enabled
+        }
+    }
+
+    suspend fun setHideCardDetails(enabled: Boolean) {
+        context.settingsDataStore.edit { prefs ->
+            prefs[HIDE_CARD_DETAILS_KEY] = enabled
         }
     }
 

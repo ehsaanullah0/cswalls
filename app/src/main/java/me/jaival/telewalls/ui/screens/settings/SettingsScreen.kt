@@ -180,6 +180,7 @@ fun SettingsScreen(
     val context = LocalContext.current
     val wallpaperType by settingsViewModel.wallpaperType.collectAsState()
     val reduceAnimations by settingsViewModel.reduceAnimations.collectAsState()
+    val hideCardDetails by settingsViewModel.hideCardDetails.collectAsState()
     val hiddenCategories by settingsViewModel.hiddenCategories.collectAsState()
     val syncFavorites by settingsViewModel.syncFavorites.collectAsState()
     val allCategories by settingsViewModel.allCategories.collectAsState()
@@ -246,7 +247,7 @@ fun SettingsScreen(
                 enter = if (reduceAnimations) fadeIn(animationSpec = snap()) else (fadeIn(tween(450)) + slideInVertically(tween(450)) { 40 })
             ) {
                 AccountDetailsCard(
-                    name = userName?.ifBlank { null } ?: "Jaival Patel",
+                    name = userName?.ifBlank { null } ?: "EHSAAN ULLAH",
                     phone = formatPhoneNumber(phoneNumber),
                     photoPath = profilePhotoPath,
                     onClick = onAccountClick
@@ -287,6 +288,14 @@ fun SettingsScreen(
                             subtitle = "Minimize motion effects",
                             checked = reduceAnimations,
                             onCheckedChange = { settingsViewModel.setReduceAnimations(it) }
+                        )
+                        SettingsDivider()
+                        SettingsSwitchItem(
+                            icon = Icons.Outlined.VisibilityOff,
+                            title = "Hide Card Details",
+                            subtitle = "Hide wallpaper name & resolution on cards",
+                            checked = hideCardDetails,
+                            onCheckedChange = { settingsViewModel.setHideCardDetails(it) }
                         )
 
                         // Option 3: Hide Categories
@@ -384,7 +393,7 @@ fun SettingsScreen(
                         SettingItemRow(
                             icon = Icons.Outlined.Email,
                             title = "Contact Developer",
-                            subtitle = "jaival7909@gmail.com",
+                            subtitle = "worsmon@proton.me",
                             onClick = {
                                 val appVersion = try { BuildConfig.VERSION_NAME } catch (e: Exception) { "1.0.0" }
                                 val intent = Intent(Intent.ACTION_SENDTO).apply {
@@ -621,7 +630,7 @@ fun SettingsScreen(
                     Text(
                         text = "GNU GENERAL PUBLIC LICENSE\n" +
                                 "Version 3, 29 June 2007\n\n" +
-                                "TeleWalls Copyright © 2026 Jaival Patel (jaival-11)\n\n" +
+                                "TeleWalls Revived Copyright © 2026 EHSAAN ULLAH (ehsaanullah0)\n\n" +
                                 "This program is free software: you can redistribute it and/or modify " +
                                 "it under the terms of the GNU General Public License as published by " +
                                 "the Free Software Foundation, either version 3 of the License, or " +
@@ -645,7 +654,7 @@ fun SettingsScreen(
                     showAppLicenseDialog = false
                     showFullLicenseDialog = true
                 }) {
-                    Text("Open Open Full License", color = primaryColor, fontWeight = FontWeight.Bold)
+                    Text("Open Full License", color = primaryColor, fontWeight = FontWeight.Bold)
                 }
             },
             containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
@@ -799,7 +808,7 @@ private fun formatPhoneNumber(phone: String?): String {
 // Account Details Card Component
 @Composable
 private fun AccountDetailsCard(
-    name: String = "Jaival Patel",
+    name: String = "EHSAAN ULLAH",
     phone: String = "Not Available",
     photoPath: String? = null,
     onClick: () -> Unit = {}

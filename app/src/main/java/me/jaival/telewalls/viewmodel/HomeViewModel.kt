@@ -212,6 +212,13 @@ class HomeViewModel @Inject constructor(
         }
     }
 
+    val hasDismissedWelcome: StateFlow<Boolean> = authRepository.hasDismissedWelcomeFlow
+        .stateIn(viewModelScope, SharingStarted.Eagerly, false)
+
+    fun dismissWelcomeNote() {
+        viewModelScope.launch { authRepository.dismissWelcomeNote() }
+    }
+
     fun connectExternalChannel(linkOrUsername: String, onComplete: (Boolean, String) -> Unit = { _, _ -> }) {
         viewModelScope.launch {
             try {
