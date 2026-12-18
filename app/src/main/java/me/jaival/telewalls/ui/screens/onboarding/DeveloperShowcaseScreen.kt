@@ -70,7 +70,7 @@ fun DeveloperShowcaseScreen(
                     contentColor = MaterialTheme.colorScheme.onPrimaryContainer
                 ) {
                     Text(
-                        text = "TELEWALLS REVIVED v1.0.2",
+                        text = "CSWALLS v1.0.6",
                         style = MaterialTheme.typography.labelMedium.copy(
                             fontWeight = FontWeight.Bold,
                             letterSpacing = 1.2.sp
@@ -124,7 +124,7 @@ fun DeveloperShowcaseScreen(
                 Spacer(modifier = Modifier.height(4.dp))
 
                 ShowcaseProjectCard(
-                    title = "TeleWalls Revived",
+                    title = "CSWalls",
                     subtitle = "Connect any public Telegram wallpaper channel via link or @username, preview wallpapers live, and manage collections with Material 3 Expressive UI.",
                     icon = Icons.Filled.Code
                 )
@@ -156,7 +156,7 @@ fun DeveloperShowcaseScreen(
                 )
             ) {
                 Text(
-                    text = "Continue to TeleWalls Revived",
+                    text = "Continue to CSWalls",
                     style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold)
                 )
                 Spacer(modifier = Modifier.width(8.dp))

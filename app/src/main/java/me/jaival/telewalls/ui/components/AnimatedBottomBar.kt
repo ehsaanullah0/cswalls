@@ -83,8 +83,8 @@ fun AnimatedBottomBar(
     val selectedIndex = items.indexOfFirst { it.route == currentRoute }.coerceAtLeast(0)
     val isInitialized = itemWidths.all { it > 0f }
 
-    val indicatorHeight = 48.dp
-    val indicatorWidth = 54.dp
+    val indicatorHeight = 40.dp
+    val indicatorWidth = 46.dp
     val indicatorWidthPx = with(LocalDensity.current) { indicatorWidth.toPx() }
 
     val targetOffsetX = if (isInitialized) {
@@ -109,13 +109,13 @@ fun AnimatedBottomBar(
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp, vertical = 12.dp)
-            .height(68.dp)
-            .clip(RoundedCornerShape(34.dp))
+            .padding(horizontal = 44.dp, vertical = 8.dp)
+            .height(56.dp)
+            .clip(RoundedCornerShape(28.dp))
             .glassmorphism(
                 backgroundColor = MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.62f),
                 borderColor = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.25f),
-                shape = RoundedCornerShape(34.dp)
+                shape = RoundedCornerShape(28.dp)
             )
     ) {
         if (isInitialized) {

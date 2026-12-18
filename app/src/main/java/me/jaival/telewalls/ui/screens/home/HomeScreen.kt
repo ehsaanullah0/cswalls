@@ -35,6 +35,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Casino
 import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Sync
@@ -107,6 +108,7 @@ fun HomeScreen(
     var showMassUploadDialog by remember { mutableStateOf(false) }
     var showAddChannelDialog by remember { mutableStateOf(false) }
     var showSearchDialog by remember { mutableStateOf(false) }
+    var randomPickedWallpaper by remember { mutableStateOf<Wallpaper?>(null) }
     val hasDismissedWelcome by viewModel.hasDismissedWelcome.collectAsState()
     var selectedWallpaperIds by remember { mutableStateOf(setOf<String>()) }
     var showBatchEditDialog by remember { mutableStateOf(false) }
@@ -240,7 +242,7 @@ fun HomeScreen(
                     ) {
                         Column {
                             Text(
-                                text = "TeleWalls",
+                                text = "CSWalls",
                                 style = MaterialTheme.typography.headlineMedium.copy(
                                     color = MaterialTheme.colorScheme.onBackground,
                                     fontWeight = FontWeight.Black,
@@ -256,11 +258,22 @@ fun HomeScreen(
                             )
                         }
 
-                        // Top-right Search & Sync Icons
+                        // Top-right Dice, Search & Sync Icons
                         Row(
                             horizontalArrangement = Arrangement.spacedBy(4.dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
+                            IconButton(onClick = {
+                                if (wallpapers.isNotEmpty()) {
+                                    randomPickedWallpaper = wallpapers.random()
+                                }
+                            }) {
+                                Icon(
+                                    imageVector = Icons.Filled.Casino,
+                                    contentDescription = "Random Pick",
+                                    tint = primaryColor
+                                )
+                            }
                             IconButton(onClick = { showSearchDialog = true }) {
                                 Icon(
                                     imageVector = Icons.Filled.Search,
@@ -331,7 +344,7 @@ fun HomeScreen(
                                 verticalArrangement = Arrangement.spacedBy(10.dp)
                             ) {
                                 Text(
-                                    text = "Welcome to TeleWalls Revived. Add cswalls channel to get free 600+ 4K wallpapers or add your own",
+                                    text = "Welcome to CSWalls. Add cswalls channel to get free 600+ 4K wallpapers or add your own",
                                     style = MaterialTheme.typography.bodyMedium,
                                     color = MaterialTheme.colorScheme.onSurface
                                 )
@@ -488,6 +501,78 @@ fun HomeScreen(
                         }
                     }
                 )
+            }
+
+            val picked = randomPickedWallpaper
+            if (picked != null) {
+                androidx.compose.ui.window.Dialog(
+                    onDismissRequest = { randomPickedWallpaper = null },
+                    properties = androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false)
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .background(Color.Black)
+                    ) {
+                        val imgModel: Any? = picked.localPath?.takeIf { it.isNotBlank() }
+                            ?: picked.thumbnailPath?.takeIf { it.isNotBlank() }
+                        coil.compose.AsyncImage(
+                            model = coil.request.ImageRequest.Builder(context)
+                                .data(imgModel)
+                                .crossfade(true)
+                                .build(),
+                            contentDescription = picked.title,
+                            contentScale = androidx.compose.ui.layout.ContentScale.Crop,
+                            modifier = Modifier.fillMaxSize()
+                        )
+                        IconButton(
+                            onClick = { randomPickedWallpaper = null },
+                            modifier = Modifier
+                                .align(Alignment.TopEnd)
+                                .padding(16.dp)
+                                .clip(CircleShape)
+                                .background(Color.Black.copy(alpha = 0.55f))
+                        ) {
+                            Icon(Icons.Filled.Close, contentDescription = "Close", tint = Color.White)
+                        }
+                        Row(
+                            modifier = Modifier
+                                .align(Alignment.BottomCenter)
+                                .fillMaxWidth()
+                                .padding(24.dp),
+                            horizontalArrangement = Arrangement.spacedBy(12.dp)
+                        ) {
+                            OutlinedButton(
+                                onClick = {
+                                    if (wallpapers.isNotEmpty()) {
+                                        randomPickedWallpaper = wallpapers.random()
+                                    }
+                                },
+                                modifier = Modifier.weight(1f).height(52.dp),
+                                shape = RoundedCornerShape(16.dp),
+                                colors = ButtonDefaults.outlinedButtonColors(
+                                    containerColor = Color.Black.copy(alpha = 0.6f),
+                                    contentColor = Color.White
+                                )
+                            ) {
+                                Icon(Icons.Filled.Casino, contentDescription = null, modifier = Modifier.size(18.dp))
+                                Spacer(modifier = Modifier.width(6.dp))
+                                Text("Pick Again", fontWeight = FontWeight.Bold)
+                            }
+                            Button(
+                                onClick = {
+                                    val w = picked
+                                    randomPickedWallpaper = null
+                                    onWallpaperClick(w)
+                                },
+                                modifier = Modifier.weight(1f).height(52.dp),
+                                shape = RoundedCornerShape(16.dp)
+                            ) {
+                                Text("Open Preview", fontWeight = FontWeight.Bold)
+                            }
+                        }
+                    }
+                }
             }
 
             if (showAddChannelDialog) {

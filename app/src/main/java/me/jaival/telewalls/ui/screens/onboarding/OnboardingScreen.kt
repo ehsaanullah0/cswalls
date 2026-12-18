@@ -1,4 +1,4 @@
-package me.jaival.telewalls.ui.screens.onboarding
+package me.jaival.CSWalls.ui.screens.onboarding
 
 import android.content.Intent
 import android.net.Uri
@@ -73,9 +73,9 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import me.jaival.telewalls.core.telegram.TelegramAuthState
-import me.jaival.telewalls.ui.components.glassmorphism
-import me.jaival.telewalls.viewmodel.AuthViewModel
+import me.jaival.CSWalls.core.telegram.TelegramAuthState
+import me.jaival.CSWalls.ui.components.glassmorphism
+import me.jaival.CSWalls.viewmodel.AuthViewModel
 
 @Composable
 fun OnboardingScreen(
@@ -100,7 +100,7 @@ fun OnboardingScreen(
     var smsCode by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
     var isPasswordVisible by remember { mutableStateOf(false) }
-    var newChannelTitle by remember { mutableStateOf("TeleWalls Vault") }
+    var newChannelTitle by remember { mutableStateOf("CSWalls Vault") }
     var stepErrorState by remember { mutableStateOf<String?>(null) }
     var showApiGuideDialog by remember { mutableStateOf(false) }
 
@@ -151,7 +151,7 @@ fun OnboardingScreen(
                     Spacer(modifier = Modifier.width(12.dp))
                     Column {
                         Text(
-                            text = "TeleWalls",
+                            text = "CSWalls",
                             style = MaterialTheme.typography.titleLarge.copy(
                                 color = MaterialTheme.colorScheme.onBackground,
                                 fontWeight = FontWeight.Bold
@@ -243,7 +243,7 @@ fun OnboardingScreen(
                             )
                             Spacer(modifier = Modifier.height(6.dp))
                             Text(
-                                text = "TeleWalls connects directly to your Telegram account via TDLib (official telegram library). Please enter your API ID and API Hash from my.telegram.org. This data is not received by the developer",
+                                text = "CSWalls connects directly to your Telegram account via TDLib (official telegram library). Please enter your API ID and API Hash from my.telegram.org. This data is not received by the developer",
                                 style = MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.onSurfaceVariant)
                             )
 
@@ -340,7 +340,7 @@ fun OnboardingScreen(
                             )
                             Spacer(modifier = Modifier.height(6.dp))
                             Text(
-                                text = "Enter your phone number to receive a verification code and authorize TeleWalls. This data is not received by the developer This data is not received by the developer",
+                                text = "Enter your phone number to receive a verification code and authorize CSWalls. This data is not received by the developer This data is not received by the developer",
                                 style = MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.onSurfaceVariant)
                             )
 
@@ -589,7 +589,7 @@ fun OnboardingScreen(
                                         verticalAlignment = Alignment.CenterVertically
                                     ) {
                                         Column {
-                                            val displayTitle = channel.title.removePrefix("TeleWalls").trim().ifEmpty { channel.title }
+                                            val displayTitle = channel.title.removePrefix("CSWalls").trim().ifEmpty { channel.title }
                                             Text(text = displayTitle, color = MaterialTheme.colorScheme.onSurface, fontWeight = FontWeight.Bold)
                                             Text(text = "Chat ID: ${channel.chatId}", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp)
                                         }
@@ -672,7 +672,7 @@ fun OnboardingScreen(
                                 } else {
                                     Icon(imageVector = Icons.Filled.CloudDone, contentDescription = null)
                                     Spacer(modifier = Modifier.width(10.dp))
-                                    Text("Complete Setup & Enter TeleWalls", fontWeight = FontWeight.Bold, fontSize = 16.sp)
+                                    Text("Complete Setup & Enter CSWalls", fontWeight = FontWeight.Bold, fontSize = 16.sp)
                                 }
                             }
 

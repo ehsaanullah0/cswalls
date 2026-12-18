@@ -380,7 +380,7 @@ fun SettingsScreen(
                             title = "Report Bug",
                             subtitle = "Report issues on GitHub",
                             onClick = {
-                                openUrl(context, "https://github.com/ehsaanullah0/telewalls-revived/issues")
+                                openUrl(context, "https://github.com/ehsaanullah0/cswalls/issues")
                             }
                         )
 
@@ -390,7 +390,7 @@ fun SettingsScreen(
                             title = "Request Feature",
                             subtitle = "Suggest new ideas or feature improvements",
                             onClick = {
-                                openUrl(context, "https://github.com/ehsaanullah0/telewalls-revived/issues")
+                                openUrl(context, "https://github.com/ehsaanullah0/cswalls/issues")
                             }
                         )
 
@@ -398,9 +398,9 @@ fun SettingsScreen(
                         SettingItemRow(
                             icon = Icons.Outlined.Code,
                             title = "App page",
-                            subtitle = "https://github.com/ehsaanullah0/telewalls-revived",
+                            subtitle = "https://github.com/ehsaanullah0/cswalls",
                             onClick = {
-                                openUrl(context, "https://github.com/ehsaanullah0/telewalls-revived")
+                                openUrl(context, "https://github.com/ehsaanullah0/cswalls")
                             }
                         )
 
@@ -422,7 +422,7 @@ fun SettingsScreen(
                             onClick = {
                                 val appVersion = try { BuildConfig.VERSION_NAME } catch (e: Exception) { "1.0.0" }
                                 val intent = Intent(Intent.ACTION_SENDTO).apply {
-                                    data = Uri.parse("mailto:worsmon@proton.me?subject=" + Uri.encode("TeleWalls Revived - v$appVersion"))
+                                    data = Uri.parse("mailto:worsmon@proton.me?subject=" + Uri.encode("CSWalls - v$appVersion"))
                                 }
                                 try {
                                     context.startActivity(intent)
@@ -441,7 +441,7 @@ fun SettingsScreen(
                             title = "Privacy Policy",
                             subtitle = "Click to read full Privacy Policy (human readable)",
                             onClick = {
-                                openUrl(context, "https://github.com/ehsaanullah0/telewalls-revived/blob/main/PRIVACY.md")
+                                openUrl(context, "https://github.com/ehsaanullah0/cswalls/blob/main/PRIVACY.md")
                             }
                         )
 
@@ -475,9 +475,21 @@ fun SettingsScreen(
                     modifier = Modifier.fillMaxWidth(),
                     contentAlignment = Alignment.Center
                 ) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.Center
+                    Column(
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(10.dp)
+                    ) {
+                        androidx.compose.foundation.Image(
+                            painter = androidx.compose.ui.res.painterResource(id = me.jaival.telewalls.R.drawable.dev_profile),
+                            contentDescription = "EHSAAN ULLAH",
+                            contentScale = androidx.compose.ui.layout.ContentScale.Crop,
+                            modifier = Modifier
+                                .size(56.dp)
+                                .clip(CircleShape)
+                        )
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.Center
                     ) {
                         Text(
                             text = "made with love by",
@@ -499,6 +511,7 @@ fun SettingsScreen(
                                 }
                                 .padding(horizontal = 4.dp, vertical = 2.dp)
                         )
+                    }
                     }
                 }
             }
@@ -642,7 +655,7 @@ fun SettingsScreen(
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(imageVector = Icons.Outlined.Gavel, contentDescription = null, tint = primaryColor)
                     Spacer(modifier = Modifier.width(10.dp))
-                    Text(text = "TeleWalls App License", fontWeight = FontWeight.Bold)
+                    Text(text = "CSWalls App License", fontWeight = FontWeight.Bold)
                 }
             },
             text = {
@@ -655,7 +668,7 @@ fun SettingsScreen(
                     Text(
                         text = "GNU GENERAL PUBLIC LICENSE\n" +
                                 "Version 3, 29 June 2007\n\n" +
-                                "TeleWalls Revived Copyright © 2026 EHSAAN ULLAH (ehsaanullah0)\n\n" +
+                                "CSWalls Copyright © 2026 EHSAAN ULLAH (ehsaanullah0)\n\n" +
                                 "This program is free software: you can redistribute it and/or modify " +
                                 "it under the terms of the GNU General Public License as published by " +
                                 "the Free Software Foundation, either version 3 of the License, or " +
