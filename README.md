@@ -1,4 +1,4 @@
-# TeleWalls Revived (v1.0.3)
+# TeleWalls Revived
 
 A Material 3 Expressive Android wallpaper client powered by Telegram (TDLib), revived and enhanced by **EHSAAN ULLAH** to support connecting any public Telegram wallpaper channel independently.
 
