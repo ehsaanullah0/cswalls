@@ -196,6 +196,21 @@ fun SettingsScreen(
     var showTypeDialog by remember { mutableStateOf(false) }
     var showHideCategoriesDialog by remember { mutableStateOf(false) }
     var showAppLicenseDialog by remember { mutableStateOf(false) }
+    var showAppConnectionsDialog by remember { mutableStateOf(false) }
+    var showChangelogDialog by remember { mutableStateOf(false) }
+    var showExportDialog by remember { mutableStateOf(false) }
+    var exportPassword by remember { mutableStateOf("") }
+    var pendingExportPassword by remember { mutableStateOf("") }
+    val exportLauncher = androidx.activity.compose.rememberLauncherForActivityResult(
+        contract = androidx.activity.result.contract.ActivityResultContracts.CreateDocument("application/octet-stream")
+    ) { uri ->
+        if (uri != null && pendingExportPassword.length >= 4) {
+            authViewModel.exportSessionBackup(context, uri, pendingExportPassword) { _, msg ->
+                Toast.makeText(context, msg, Toast.LENGTH_LONG).show()
+            }
+            pendingExportPassword = ""
+        }
+    }
     var showFullLicenseDialog by remember { mutableStateOf(false) }
     var showOpenSourceDialog by remember { mutableStateOf(false) }
 
@@ -374,43 +389,30 @@ fun SettingsScreen(
                         // -- DIVIDER --
                         SettingsDivider()
 
-                        // Option 6: Report Bug
-                        SettingItemRow(
-                            icon = Icons.Outlined.BugReport,
-                            title = "Report Bug",
-                            subtitle = "Report issues on GitHub",
-                            onClick = {
-                                openUrl(context, "https://github.com/ehsaanullah0/cswalls/issues")
-                            }
-                        )
-
-                        // Option 6: Request Feature
-                        SettingItemRow(
-                            icon = Icons.Outlined.AutoAwesome,
-                            title = "Request Feature",
-                            subtitle = "Suggest new ideas or feature improvements",
-                            onClick = {
-                                openUrl(context, "https://github.com/ehsaanullah0/cswalls/issues")
-                            }
-                        )
-
-                        // Option 7: App page
+                        // Combined App Connections Tab
                         SettingItemRow(
                             icon = Icons.Outlined.Code,
-                            title = "App page",
-                            subtitle = "https://github.com/ehsaanullah0/cswalls",
-                            onClick = {
-                                openUrl(context, "https://github.com/ehsaanullah0/cswalls")
-                            }
+                            title = "App Connections",
+                            subtitle = "Report bug, request feature, app page & Telegram",
+                            onClick = { showAppConnectionsDialog = true }
                         )
 
-                        // Option 8: Join us on Telegram
+                        // Changelog
                         SettingItemRow(
-                            icon = TelegramIcon,
-                            title = "Join us on Telegram",
-                            subtitle = "t.me/csehsaantalk",
+                            icon = Icons.Outlined.AutoAwesome,
+                            title = "Changelog",
+                            subtitle = "View release notes from GitHub",
+                            onClick = { showChangelogDialog = true }
+                        )
+
+                        // Export Login Credentials (.cswalls)
+                        SettingItemRow(
+                            icon = Icons.Outlined.PrivacyTip,
+                            title = "Export Login Credentials (.cswalls)",
+                            subtitle = "Password-encrypted session backup (keep private!)",
                             onClick = {
-                                openUrl(context, "https://t.me/csehsaantalk")
+                                exportPassword = ""
+                                showExportDialog = true
                             }
                         )
 
@@ -518,6 +520,154 @@ fun SettingsScreen(
 
             Spacer(modifier = Modifier.height(24.dp))
         }
+    }
+
+    if (showAppConnectionsDialog) {
+        AlertDialog(
+            onDismissRequest = { showAppConnectionsDialog = false },
+            title = { Text("App Connections", fontWeight = FontWeight.Bold) },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    SettingItemRow(
+                        icon = Icons.Outlined.BugReport,
+                        title = "Report a Bug",
+                        subtitle = "Open an issue on GitHub",
+                        onClick = {
+                            showAppConnectionsDialog = false
+                            openUrl(context, "https://github.com/ehsaanullah0/cswalls/issues")
+                        }
+                    )
+                    SettingItemRow(
+                        icon = Icons.Outlined.AutoAwesome,
+                        title = "Request a Feature",
+                        subtitle = "Suggest improvements on GitHub",
+                        onClick = {
+                            showAppConnectionsDialog = false
+                            openUrl(context, "https://github.com/ehsaanullah0/cswalls/issues")
+                        }
+                    )
+                    SettingItemRow(
+                        icon = Icons.Outlined.Code,
+                        title = "App Page",
+                        subtitle = "github.com/ehsaanullah0/cswalls",
+                        onClick = {
+                            showAppConnectionsDialog = false
+                            openUrl(context, "https://github.com/ehsaanullah0/cswalls")
+                        }
+                    )
+                    SettingItemRow(
+                        icon = TelegramIcon,
+                        title = "Join me on Telegram",
+                        subtitle = "@csehsaantalk",
+                        onClick = {
+                            showAppConnectionsDialog = false
+                            openUrl(context, "https://t.me/csehsaantalk")
+                        }
+                    )
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = { showAppConnectionsDialog = false }) { Text("Close") }
+            }
+        )
+    }
+
+    if (showChangelogDialog) {
+        var releasesText by remember { mutableStateOf<List<Pair<String, String>>>(emptyList()) }
+        var isLoadingLog by remember { mutableStateOf(true) }
+        LaunchedEffect(Unit) {
+            kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                try {
+                    val conn = java.net.URL("https://api.github.com/repos/ehsaanullah0/cswalls/releases")
+                        .openConnection() as java.net.HttpURLConnection
+                    conn.setRequestProperty("Accept", "application/vnd.github.v3+json")
+                    conn.setRequestProperty("User-Agent", "CSWalls-Android-App")
+                    val text = conn.inputStream.bufferedReader().readText()
+                    val arr = org.json.JSONArray(text)
+                    val list = mutableListOf<Pair<String, String>>()
+                    for (i in 0 until minOf(arr.length(), 15)) {
+                        val obj = arr.getJSONObject(i)
+                        val tag = obj.optString("tag_name", "release")
+                        val body = obj.optString("body", "No notes provided.").trim()
+                        list.add(tag to body)
+                    }
+                    releasesText = list
+                } catch (_: Exception) {
+                    releasesText = listOf("Error" to "Could not fetch changelog from GitHub.")
+                } finally {
+                    isLoadingLog = false
+                }
+            }
+        }
+        AlertDialog(
+            onDismissRequest = { showChangelogDialog = false },
+            title = { Text("Changelog", fontWeight = FontWeight.Bold) },
+            text = {
+                if (isLoadingLog) {
+                    Box(modifier = Modifier.fillMaxWidth().padding(24.dp), contentAlignment = Alignment.Center) {
+                        CircularProgressIndicator()
+                    }
+                } else {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .heightIn(max = 360.dp)
+                            .verticalScroll(rememberScrollState()),
+                        verticalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
+                        releasesText.forEach { (tag, body) ->
+                            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                Text(tag, style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold), color = primaryColor)
+                                Text(body, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            }
+                            SettingsDivider()
+                        }
+                    }
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = { showChangelogDialog = false }) { Text("Close") }
+            }
+        )
+    }
+
+    if (showExportDialog) {
+        AlertDialog(
+            onDismissRequest = { showExportDialog = false },
+            title = { Text("Export Login Backup (.cswalls)", fontWeight = FontWeight.Bold) },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Text(
+                        text = "Security Notice: Anyone with this file and password can access your Telegram account. Store it securely and never share it publicly. Telegram may also revoke a cloned session if used on two devices at once.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.error
+                    )
+                    OutlinedTextField(
+                        value = exportPassword,
+                        onValueChange = { exportPassword = it },
+                        label = { Text("Encryption Password (min 4 chars)") },
+                        singleLine = true,
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(14.dp)
+                    )
+                }
+            },
+            confirmButton = {
+                Button(
+                    onClick = {
+                        pendingExportPassword = exportPassword
+                        showExportDialog = false
+                        exportLauncher.launch("cswalls-backup.cswalls")
+                    },
+                    enabled = exportPassword.length >= 4
+                ) {
+                    Text("Export")
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showExportDialog = false }) { Text("Cancel") }
+            }
+        )
     }
 
     // Type Selection Dialog

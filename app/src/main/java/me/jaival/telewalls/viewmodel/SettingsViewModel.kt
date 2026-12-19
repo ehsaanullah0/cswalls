@@ -36,7 +36,7 @@ class SettingsViewModel @Inject constructor(
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), false)
 
     val themeMode: StateFlow<String> = settingsRepository.themeModeFlow
-        .stateIn(viewModelScope, SharingStarted.Eagerly, "system")
+        .stateIn(viewModelScope, SharingStarted.Eagerly, "dark")
 
     val dynamicColor: StateFlow<Boolean> = settingsRepository.dynamicColorFlow
         .stateIn(viewModelScope, SharingStarted.Eagerly, true)

@@ -68,7 +68,7 @@ class SettingsRepository @Inject constructor(
     }
 
     val themeModeFlow: Flow<String> = context.settingsDataStore.data.map { prefs ->
-        prefs[THEME_MODE_KEY] ?: "system"
+        prefs[THEME_MODE_KEY] ?: "dark"
     }
 
     val dynamicColorFlow: Flow<Boolean> = context.settingsDataStore.data.map { prefs ->

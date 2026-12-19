@@ -109,7 +109,7 @@ fun AnimatedBottomBar(
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .padding(horizontal = 44.dp, vertical = 8.dp)
+            .padding(start = 44.dp, end = 44.dp, top = 8.dp, bottom = 22.dp)
             .height(56.dp)
             .clip(RoundedCornerShape(28.dp))
             .glassmorphism(

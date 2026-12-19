@@ -231,6 +231,82 @@ fun OnboardingScreen(
             ) { step ->
                 when (step) {
                     1 -> {
+                        // Import .cswalls Session Backup (before API Details)
+                        var pendingImportUri by remember { mutableStateOf<android.net.Uri?>(null) }
+                        var importPassword by remember { mutableStateOf("") }
+                        val importLauncher = androidx.activity.compose.rememberLauncherForActivityResult(
+                            contract = androidx.activity.result.contract.ActivityResultContracts.OpenDocument()
+                        ) { uri ->
+                            if (uri != null) {
+                                importPassword = ""
+                                pendingImportUri = uri
+                            }
+                        }
+
+                        Surface(
+                            shape = RoundedCornerShape(18.dp),
+                            color = MaterialTheme.colorScheme.surfaceContainerLow,
+                            modifier = Modifier.fillMaxWidth().padding(bottom = 14.dp)
+                        ) {
+                            Column(
+                                modifier = Modifier.padding(14.dp),
+                                verticalArrangement = Arrangement.spacedBy(8.dp)
+                            ) {
+                                Text(
+                                    text = "Restore Session Backup (.cswalls)",
+                                    style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                                    color = primaryColor
+                                )
+                                Text(
+                                    text = "Import an encrypted .cswalls backup from another device to log in without OTP. Security notice: only import backups you created yourself.",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                                OutlinedButton(
+                                    onClick = { importLauncher.launch(arrayOf("*/*")) },
+                                    modifier = Modifier.fillMaxWidth(),
+                                    shape = RoundedCornerShape(14.dp)
+                                ) {
+                                    Text("Import .cswalls File")
+                                }
+                            }
+                        }
+
+                        if (pendingImportUri != null) {
+                            AlertDialog(
+                                onDismissRequest = { pendingImportUri = null },
+                                title = { Text("Enter Backup Password", fontWeight = FontWeight.Bold) },
+                                text = {
+                                    OutlinedTextField(
+                                        value = importPassword,
+                                        onValueChange = { importPassword = it },
+                                        label = { Text("Password") },
+                                        singleLine = true,
+                                        modifier = Modifier.fillMaxWidth(),
+                                        shape = RoundedCornerShape(14.dp)
+                                    )
+                                },
+                                confirmButton = {
+                                    Button(
+                                        onClick = {
+                                            val uri = pendingImportUri
+                                            pendingImportUri = null
+                                            if (uri != null) {
+                                                viewModel.importSessionBackup(context, uri, importPassword) { ok, msg ->
+                                                    android.widget.Toast.makeText(context, msg, android.widget.Toast.LENGTH_LONG).show()
+                                                    if (ok) onComplete()
+                                                }
+                                            }
+                                        },
+                                        enabled = importPassword.isNotBlank()
+                                    ) { Text("Restore") }
+                                },
+                                dismissButton = {
+                                    TextButton(onClick = { pendingImportUri = null }) { Text("Cancel") }
+                                }
+                            )
+                        }
+
                         // Step 1: Telegram API Credentials
                         Column {
                             Text(

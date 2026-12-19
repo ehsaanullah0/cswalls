@@ -339,6 +339,74 @@ class AuthViewModel @Inject constructor(
         }
     }
 
+    fun exportSessionBackup(
+        context: android.content.Context,
+        destinationUri: android.net.Uri,
+        password: String,
+        onComplete: (Boolean, String) -> Unit
+    ) {
+        viewModelScope.launch {
+            try {
+                val creds = authRepository.credentialsFlow.stateIn(viewModelScope).value
+                if (creds == null) {
+                    onComplete(false, "No Telegram credentials found to export")
+                    return@launch
+                }
+                val backup = me.jaival.telewalls.core.telegram.SessionBackupData(
+                    apiId = creds.apiId,
+                    apiHash = creds.apiHash,
+                    phoneNumber = phoneNumber.value,
+                    activeChannelId = activeChannelId.value,
+                    connectedChannelIds = authRepository.connectedChannelIdsFlow.stateIn(viewModelScope).value
+                )
+                val res = me.jaival.telewalls.core.telegram.SessionBackupManager.exportBackup(
+                    context, destinationUri, password, backup
+                )
+                if (res.isSuccess) {
+                    onComplete(true, "Encrypted .cswalls backup saved!")
+                } else {
+                    onComplete(false, res.exceptionOrNull()?.message ?: "Export failed")
+                }
+            } catch (e: Exception) {
+                onComplete(false, e.message ?: "Export failed")
+            }
+        }
+    }
+
+    fun importSessionBackup(
+        context: android.content.Context,
+        sourceUri: android.net.Uri,
+        password: String,
+        onComplete: (Boolean, String) -> Unit
+    ) {
+        viewModelScope.launch {
+            try {
+                val res = me.jaival.telewalls.core.telegram.SessionBackupManager.importBackup(
+                    context, sourceUri, password
+                )
+                val data = res.getOrNull()
+                if (res.isSuccess && data != null) {
+                    authRepository.saveCredentials(data.apiId, data.apiHash)
+                    if (!data.phoneNumber.isNullOrBlank()) {
+                        authRepository.savePhoneNumber(data.phoneNumber)
+                    }
+                    for (id in data.connectedChannelIds) {
+                        authRepository.addConnectedChannel(id)
+                    }
+                    if (data.activeChannelId != null) {
+                        authRepository.saveActiveChannelId(data.activeChannelId)
+                    }
+                    authRepository.setSetupCompleted(true)
+                    onComplete(true, "Session restored successfully!")
+                } else {
+                    onComplete(false, res.exceptionOrNull()?.message ?: "Import failed (wrong password or corrupt file)")
+                }
+            } catch (e: Exception) {
+                onComplete(false, e.message ?: "Import failed")
+            }
+        }
+    }
+
     fun logout() {
         viewModelScope.launch {
             telegramClient.logout()

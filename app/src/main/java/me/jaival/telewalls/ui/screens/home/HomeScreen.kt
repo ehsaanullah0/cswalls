@@ -457,7 +457,8 @@ fun HomeScreen(
                         onMultiUploadClick()
                         showMassUploadDialog = true
                     },
-                    onAddChannelClick = { showAddChannelDialog = true }
+                    onAddChannelClick = { showAddChannelDialog = true },
+                    modifier = Modifier.padding(bottom = 86.dp)
                 )
             }
 
@@ -545,6 +546,24 @@ fun HomeScreen(
                             CircularProgressIndicator(
                                 modifier = Modifier.align(Alignment.Center),
                                 color = primaryColor
+                            )
+                        }
+                        var isRandomFav by remember(picked.id) { mutableStateOf(picked.isFavorite) }
+                        IconButton(
+                            onClick = {
+                                isRandomFav = !isRandomFav
+                                viewModel.toggleFavorite(picked)
+                            },
+                            modifier = Modifier
+                                .align(Alignment.TopStart)
+                                .padding(16.dp)
+                                .clip(CircleShape)
+                                .background(androidx.compose.ui.graphics.Color.Black.copy(alpha = 0.55f))
+                        ) {
+                            Icon(
+                                imageVector = if (isRandomFav) Icons.Filled.Favorite else Icons.Outlined.FavoriteBorder,
+                                contentDescription = "Favorite",
+                                tint = if (isRandomFav) MaterialTheme.colorScheme.tertiary else androidx.compose.ui.graphics.Color.White
                             )
                         }
                         IconButton(
