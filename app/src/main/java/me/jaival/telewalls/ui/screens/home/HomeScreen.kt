@@ -35,6 +35,8 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.outlined.FavoriteBorder
 import androidx.compose.material.icons.filled.Casino
 import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.Close
@@ -552,7 +554,7 @@ fun HomeScreen(
                         IconButton(
                             onClick = {
                                 isRandomFav = !isRandomFav
-                                viewModel.toggleFavorite(picked)
+                                viewModel.toggleFavorite(picked.id)
                             },
                             modifier = Modifier
                                 .align(Alignment.TopStart)

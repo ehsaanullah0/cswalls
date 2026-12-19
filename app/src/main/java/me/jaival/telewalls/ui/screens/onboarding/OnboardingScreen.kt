@@ -1,5 +1,7 @@
 package me.jaival.telewalls.ui.screens.onboarding
 
+import androidx.compose.material3.Surface
+
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.animation.AnimatedContent
