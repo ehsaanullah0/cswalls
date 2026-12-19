@@ -11,6 +11,35 @@ A Material 3 Expressive Android wallpaper client powered by Telegram (TDLib), re
 - **Material 3 Expressive UI**: Translucent floating bottom navigation bar, clean `"Search titles"` bar, expandable `+` action menu with **Add Telegram Channel**, and a new minimal mountain + Telegram plane icon on lemon green.
 - **Storage Channel Management**: Delete Telegram storage channels directly from Account Settings.
 
+## Showcase
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="https://github.com/user-attachments/assets/b67e341d-b831-4705-ab13-33a85f62393e" width="100%" />
+    </td>
+    <td align="center" width="50%">
+      <img src="https://github.com/user-attachments/assets/02a58a08-b855-4c99-a999-5748410ff9ce" width="100%" />
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="https://github.com/user-attachments/assets/1cc4c085-256b-407a-92ad-826a59c35b40" width="100%" />
+    </td>
+    <td align="center" width="50%">
+      <img src="https://github.com/user-attachments/assets/6e8d9879-eaf7-4a05-ba32-f1839daf3438" width="100%" />
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="https://github.com/user-attachments/assets/8c307d0b-d5b1-49cf-83e3-a97c6cde72be" width="100%" />
+    </td>
+    <td align="center" width="50%">
+      <img src="https://github.com/user-attachments/assets/b6a07f67-5d3f-4d5e-b8df-c8c28f59260f" width="100%" />
+    </td>
+  </tr>
+</table>
+
 
 ## Links & Contact
 
