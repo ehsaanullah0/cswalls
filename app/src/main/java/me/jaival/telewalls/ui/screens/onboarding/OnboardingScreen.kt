@@ -233,6 +233,10 @@ fun OnboardingScreen(
             ) { step ->
                 when (step) {
                     1 -> {
+                        Column(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalArrangement = Arrangement.spacedBy(12.dp)
+                        ) {
                         // Import .cswalls Session Backup (before API Details)
                         var pendingImportUri by remember { mutableStateOf<android.net.Uri?>(null) }
                         var importPassword by remember { mutableStateOf("") }
@@ -402,6 +406,7 @@ fun OnboardingScreen(
                                     Icon(imageVector = Icons.Filled.ArrowForward, contentDescription = null)
                                 }
                             }
+                        }
                         }
                     }
 

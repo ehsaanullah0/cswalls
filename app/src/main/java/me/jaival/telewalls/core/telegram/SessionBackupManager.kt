@@ -116,7 +116,15 @@ object SessionBackupManager {
                 input.readBytes().toString(Charsets.UTF_8)
             } ?: error("Could not read backup file")
 
-            val payload = JSONObject(raw)
+            if (raw.isBlank()) {
+                error("Selected backup file is empty or unreadable")
+            }
+
+            val payload = try {
+                JSONObject(raw)
+            } catch (_: Exception) {
+                error("Invalid .cswalls backup file format")
+            }
             if (payload.optString("header") != MAGIC_HEADER) {
                 error("Invalid .cswalls backup file")
             }

@@ -620,9 +620,12 @@ fun SettingsScreen(
                         verticalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
                         releasesText.forEach { (tag, body) ->
-                            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                                Text(tag, style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold), color = primaryColor)
-                                Text(body, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                                Text(tag, style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), color = primaryColor)
+                                me.jaival.telewalls.ui.components.MarkdownText(
+                                    markdown = body,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
                             }
                             SettingsDivider()
                         }
