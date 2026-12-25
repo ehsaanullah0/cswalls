@@ -34,6 +34,7 @@ class SettingsRepository @Inject constructor(
         private val HIDE_CARD_DETAILS_KEY = booleanPreferencesKey("hide_card_details")
         private val THEME_MODE_KEY = stringPreferencesKey("theme_mode")
         private val DYNAMIC_COLOR_KEY = booleanPreferencesKey("dynamic_color")
+        private val AUTO_UPDATE_CHECK_KEY = booleanPreferencesKey("auto_update_check")
         private val HIDDEN_CATEGORIES_KEY = stringSetPreferencesKey("hidden_categories")
         private val SYNC_FAVORITES_KEY = booleanPreferencesKey("sync_favorites")
         private val LAST_UPDATE_CHECK_TIME_KEY = longPreferencesKey("last_update_check_time_ms")
@@ -64,7 +65,7 @@ class SettingsRepository @Inject constructor(
     }
 
     val hideCardDetailsFlow: Flow<Boolean> = context.settingsDataStore.data.map { prefs ->
-        prefs[HIDE_CARD_DETAILS_KEY] ?: false
+        prefs[HIDE_CARD_DETAILS_KEY] ?: true
     }
 
     val themeModeFlow: Flow<String> = context.settingsDataStore.data.map { prefs ->
@@ -73,6 +74,10 @@ class SettingsRepository @Inject constructor(
 
     val dynamicColorFlow: Flow<Boolean> = context.settingsDataStore.data.map { prefs ->
         prefs[DYNAMIC_COLOR_KEY] ?: true
+    }
+
+    val autoUpdateCheckFlow: Flow<Boolean> = context.settingsDataStore.data.map { prefs ->
+        prefs[AUTO_UPDATE_CHECK_KEY] ?: true
     }
 
     val hiddenCategoriesFlow: Flow<Set<String>> = context.settingsDataStore.data.map { prefs ->
@@ -110,6 +115,12 @@ class SettingsRepository @Inject constructor(
     suspend fun setDynamicColor(enabled: Boolean) {
         context.settingsDataStore.edit { prefs ->
             prefs[DYNAMIC_COLOR_KEY] = enabled
+        }
+    }
+
+    suspend fun setAutoUpdateCheck(enabled: Boolean) {
+        context.settingsDataStore.edit { prefs ->
+            prefs[AUTO_UPDATE_CHECK_KEY] = enabled
         }
     }
 

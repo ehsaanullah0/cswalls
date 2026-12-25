@@ -187,6 +187,7 @@ fun SettingsScreen(
     val hideCardDetails by settingsViewModel.hideCardDetails.collectAsState()
     val themeMode by settingsViewModel.themeMode.collectAsState()
     val dynamicColor by settingsViewModel.dynamicColor.collectAsState()
+    val autoUpdateCheck by settingsViewModel.autoUpdateCheck.collectAsState()
     val hiddenCategories by settingsViewModel.hiddenCategories.collectAsState()
     val syncFavorites by settingsViewModel.syncFavorites.collectAsState()
     val allCategories by settingsViewModel.allCategories.collectAsState()
@@ -197,9 +198,11 @@ fun SettingsScreen(
     val userName by authViewModel.userName.collectAsState()
     val profilePhotoPath by authViewModel.profilePhotoPath.collectAsState()
 
+    var activeSection by remember { mutableStateOf<String?>(null) }
     var showTypeDialog by remember { mutableStateOf(false) }
     var showHideCategoriesDialog by remember { mutableStateOf(false) }
     var showAppLicenseDialog by remember { mutableStateOf(false) }
+    var showUpToDateFullScreen by remember { mutableStateOf(false) }
     var showAppConnectionsDialog by remember { mutableStateOf(false) }
     var showChangelogDialog by remember { mutableStateOf(false) }
     var showExportDialog by remember { mutableStateOf(false) }
@@ -290,6 +293,183 @@ fun SettingsScreen(
                         .animateContentSize(animationSpec = if (reduceAnimations) snap() else spring())
                 ) {
                     Column(modifier = Modifier.padding(vertical = 8.dp)) {
+                        if (activeSection == null) {
+                            SettingItemRow(
+                                icon = Icons.Outlined.Wallpaper,
+                                title = "Appearance",
+                                subtitle = "Type, theme, dynamic color & animations",
+                                onClick = { activeSection = "appearance" }
+                            )
+                            SettingsDivider()
+                            SettingItemRow(
+                                icon = Icons.Outlined.Animation,
+                                title = "Tweaks",
+                                subtitle = "Hide card details, categories & sync favorites",
+                                onClick = { activeSection = "tweaks" }
+                            )
+                            SettingsDivider()
+                            SettingItemRow(
+                                icon = Icons.Outlined.DeleteSweep,
+                                title = "Data & Backup",
+                                subtitle = "Clear cache & export .cswalls backup",
+                                onClick = { activeSection = "data" }
+                            )
+                            SettingsDivider()
+                            SettingItemRow(
+                                icon = Icons.Outlined.Code,
+                                title = "Developer & Apps",
+                                subtitle = "Profile, connections, changelog & legal",
+                                onClick = { activeSection = "developer" }
+                            )
+                        } else {
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .clickable { activeSection = null }
+                                    .padding(horizontal = 16.dp, vertical = 12.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                            ) {
+                                Icon(
+                                    imageVector = Icons.AutoMirrored.Outlined.ArrowBack,
+                                    contentDescription = "Back",
+                                    tint = primaryColor
+                                )
+                                Text(
+                                    text = when (activeSection) {
+                                        "appearance" -> "Appearance"
+                                        "tweaks" -> "Tweaks"
+                                        "data" -> "Data & Backup"
+                                        else -> "Developer & Apps"
+                                    },
+                                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                                    color = primaryColor
+                                )
+                            }
+                            SettingsDivider()
+
+                            if (activeSection == "developer") {
+                                Column(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .padding(vertical = 16.dp, horizontal = 20.dp),
+                                    horizontalAlignment = Alignment.CenterHorizontally,
+                                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                                ) {
+                                    androidx.compose.foundation.Image(
+                                        painter = androidx.compose.ui.res.painterResource(id = me.jaival.telewalls.R.drawable.dev_profile),
+                                        contentDescription = "EHSAAN ULLAH",
+                                        contentScale = androidx.compose.ui.layout.ContentScale.Crop,
+                                        modifier = Modifier
+                                            .size(84.dp)
+                                            .clip(CircleShape)
+                                    )
+                                    Text(
+                                        text = "EHSAAN ULLAH",
+                                        style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Black),
+                                        color = MaterialTheme.colorScheme.onSurface
+                                    )
+                                    Text(
+                                        text = "made with love by EHSAAN ULLAH",
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = primaryColor
+                                    )
+                                    Text(
+                                        text = "CSWalls v${BuildConfig.VERSION_NAME} • Open-source Material 3 Expressive Telegram wallpaper app",
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        textAlign = androidx.compose.ui.text.style.TextAlign.Center
+                                    )
+                                }
+                                SettingsDivider()
+                                // Update Checking Card (inspired by Screenshot 2)
+                                Column(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .padding(horizontal = 16.dp, vertical = 12.dp),
+                                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                                ) {
+                                    Row(
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.spacedBy(12.dp)
+                                    ) {
+                                        Surface(
+                                            shape = RoundedCornerShape(100.dp),
+                                            color = MaterialTheme.colorScheme.secondaryContainer,
+                                            contentColor = MaterialTheme.colorScheme.onSecondaryContainer
+                                        ) {
+                                            Text(
+                                                text = "v${BuildConfig.VERSION_NAME}",
+                                                style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
+                                                modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp)
+                                            )
+                                        }
+                                        Column {
+                                            Text(
+                                                text = "Update checking",
+                                                style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                                                color = MaterialTheme.colorScheme.onSurface
+                                            )
+                                            Text(
+                                                text = if (autoUpdateCheck) "Automatic on launch" else "Manual only",
+                                                style = MaterialTheme.typography.bodySmall,
+                                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                                            )
+                                        }
+                                    }
+
+                                    Row(
+                                        modifier = Modifier.fillMaxWidth(),
+                                        horizontalArrangement = Arrangement.spacedBy(4.dp)
+                                    ) {
+                                        Button(
+                                            onClick = { settingsViewModel.setAutoUpdateCheck(true) },
+                                            modifier = Modifier.weight(1f).height(44.dp),
+                                            shape = RoundedCornerShape(topStart = 22.dp, bottomStart = 22.dp, topEnd = 6.dp, bottomEnd = 6.dp),
+                                            colors = ButtonDefaults.buttonColors(
+                                                containerColor = if (autoUpdateCheck) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surfaceContainerHigh,
+                                                contentColor = if (autoUpdateCheck) MaterialTheme.colorScheme.onSecondaryContainer else MaterialTheme.colorScheme.onSurfaceVariant
+                                            )
+                                        ) { Text("Auto-Check", fontWeight = FontWeight.SemiBold) }
+                                        Button(
+                                            onClick = { settingsViewModel.setAutoUpdateCheck(false) },
+                                            modifier = Modifier.weight(1f).height(44.dp),
+                                            shape = RoundedCornerShape(topStart = 6.dp, bottomStart = 6.dp, topEnd = 22.dp, bottomEnd = 22.dp),
+                                            colors = ButtonDefaults.buttonColors(
+                                                containerColor = if (!autoUpdateCheck) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surfaceContainerHigh,
+                                                contentColor = if (!autoUpdateCheck) MaterialTheme.colorScheme.onSecondaryContainer else MaterialTheme.colorScheme.onSurfaceVariant
+                                            )
+                                        ) { Text("Manual", fontWeight = FontWeight.SemiBold) }
+                                    }
+
+                                    Button(
+                                        onClick = {
+                                            appUpdateViewModel.checkForUpdates(isManual = true)
+                                            showUpToDateFullScreen = true
+                                        },
+                                        modifier = Modifier.fillMaxWidth().height(50.dp),
+                                        shape = RoundedCornerShape(25.dp),
+                                        colors = ButtonDefaults.buttonColors(
+                                            containerColor = MaterialTheme.colorScheme.primary,
+                                            contentColor = MaterialTheme.colorScheme.onPrimary
+                                        )
+                                    ) {
+                                        Text("Check for updates", fontWeight = FontWeight.SemiBold)
+                                    }
+
+                                    OutlinedButton(
+                                        onClick = { showChangelogDialog = true },
+                                        modifier = Modifier.fillMaxWidth().height(46.dp),
+                                        shape = RoundedCornerShape(23.dp)
+                                    ) {
+                                        Text("What's New (Changelog)", fontWeight = FontWeight.SemiBold)
+                                    }
+                                }
+                                SettingsDivider()
+                            }
+                        }
+
+                        if (activeSection == "appearance") {
                         // Option 1: Type
                         SettingItemRow(
                             icon = Icons.Outlined.Wallpaper,
@@ -334,6 +514,8 @@ fun SettingsScreen(
                             checked = reduceAnimations,
                             onCheckedChange = { settingsViewModel.setReduceAnimations(it) }
                         )
+                        }
+                        if (activeSection == "tweaks") {
                         SettingSwitchRow(
                             icon = Icons.Outlined.Animation,
                             title = "Hide Card Details",
@@ -393,6 +575,8 @@ fun SettingsScreen(
                         // -- DIVIDER --
                         SettingsDivider()
 
+                        }
+                        if (activeSection == "developer") {
                         // Combined App Connections Tab
                         SettingItemRow(
                             icon = Icons.Outlined.Code,
@@ -409,6 +593,8 @@ fun SettingsScreen(
                             onClick = { showChangelogDialog = true }
                         )
 
+                        }
+                        if (activeSection == "data") {
                         // Export Login Credentials (.cswalls)
                         SettingItemRow(
                             icon = Icons.Outlined.PrivacyTip,
@@ -466,6 +652,7 @@ fun SettingsScreen(
                             subtitle = "View third-party software licenses",
                             onClick = onLicensesClick
                         )
+                        }
                     }
                 }
             }
@@ -523,6 +710,128 @@ fun SettingsScreen(
             }
 
             Spacer(modifier = Modifier.height(24.dp))
+        }
+    }
+
+    if (showUpToDateFullScreen) {
+        androidx.compose.ui.window.Dialog(
+            onDismissRequest = { showUpToDateFullScreen = false },
+            properties = androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false)
+        ) {
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(MaterialTheme.colorScheme.background)
+            ) {
+                IconButton(
+                    onClick = { showUpToDateFullScreen = false },
+                    modifier = Modifier
+                        .align(Alignment.TopEnd)
+                        .padding(16.dp)
+                        .clip(CircleShape)
+                        .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+                ) {
+                    Icon(
+                        imageVector = Icons.Outlined.Close,
+                        contentDescription = "Close",
+                        tint = MaterialTheme.colorScheme.onSurface
+                    )
+                }
+
+                Column(
+                    modifier = Modifier
+                        .align(Alignment.Center)
+                        .padding(horizontal = 32.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(16.dp)
+                ) {
+                    Box(
+                        modifier = Modifier.size(140.dp),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        val badgeColor = MaterialTheme.colorScheme.tertiaryContainer
+                        androidx.compose.foundation.Canvas(modifier = Modifier.fillMaxSize()) {
+                            val path = androidx.compose.ui.graphics.Path()
+                            val cx = size.width / 2f
+                            val cy = size.height / 2f
+                            val baseR = size.minDimension * 0.42f
+                            val amp = size.minDimension * 0.045f
+                            val lobes = 10
+                            val steps = 90
+                            for (i in 0..steps) {
+                                val theta = (i.toDouble() / steps) * 2.0 * Math.PI
+                                val r = baseR + amp * kotlin.math.cos(lobes * theta).toFloat()
+                                val x = cx + r * kotlin.math.cos(theta).toFloat()
+                                val y = cy + r * kotlin.math.sin(theta).toFloat()
+                                if (i == 0) path.moveTo(x, y) else path.lineTo(x, y)
+                            }
+                            path.close()
+                            drawPath(path = path, color = badgeColor)
+                        }
+                        Icon(
+                            imageVector = Icons.Outlined.CheckCircle,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.onTertiaryContainer,
+                            modifier = Modifier.size(44.dp)
+                        )
+                    }
+
+                    Text(
+                        text = "You're up to date!",
+                        style = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.Bold),
+                        color = MaterialTheme.colorScheme.onBackground
+                    )
+                    Text(
+                        text = "CSWalls v${BuildConfig.VERSION_NAME} is the latest version.",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+
+                Row(
+                    modifier = Modifier
+                        .align(Alignment.BottomCenter)
+                        .fillMaxWidth()
+                        .padding(horizontal = 24.dp, vertical = 28.dp),
+                    horizontalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                    Button(
+                        onClick = {
+                            showUpToDateFullScreen = false
+                            openUrl(context, "https://github.com/ehsaanullah0/cswalls/releases")
+                        },
+                        modifier = Modifier.weight(1f).height(56.dp),
+                        shape = RoundedCornerShape(
+                            topStart = 28.dp,
+                            bottomStart = 28.dp,
+                            topEnd = 6.dp,
+                            bottomEnd = 6.dp
+                        ),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = MaterialTheme.colorScheme.secondaryContainer,
+                            contentColor = MaterialTheme.colorScheme.onSecondaryContainer
+                        )
+                    ) {
+                        Text("Releases", fontWeight = FontWeight.SemiBold)
+                    }
+                    Button(
+                        onClick = { showUpToDateFullScreen = false },
+                        modifier = Modifier.weight(1f).height(56.dp),
+                        shape = RoundedCornerShape(
+                            topStart = 6.dp,
+                            bottomStart = 6.dp,
+                            topEnd = 28.dp,
+                            bottomEnd = 28.dp
+                        ),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = MaterialTheme.colorScheme.primary,
+                            contentColor = MaterialTheme.colorScheme.onPrimary
+                        )
+                    ) {
+                        Text("Close", fontWeight = FontWeight.SemiBold)
+                    }
+                }
+            }
         }
     }
 

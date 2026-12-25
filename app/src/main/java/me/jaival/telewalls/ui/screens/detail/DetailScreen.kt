@@ -363,6 +363,23 @@ fun DetailScreen(
                         val cm = androidx.compose.ui.graphics.ColorMatrix().apply {
                             setToSaturation(adjSaturation)
                         }
+                        if (adjHue != 0f) {
+                            val rad = Math.toRadians(adjHue.toDouble())
+                            val cos = kotlin.math.cos(rad).toFloat()
+                            val sin = kotlin.math.sin(rad).toFloat()
+                            val lr = 0.213f
+                            val lg = 0.715f
+                            val lb = 0.072f
+                            val hueMatrix = androidx.compose.ui.graphics.ColorMatrix(
+                                floatArrayOf(
+                                    lr + cos * (1f - lr) + sin * (-lr), lg + cos * (-lg) + sin * (-lg), lb + cos * (-lb) + sin * (1f - lb), 0f, 0f,
+                                    lr + cos * (-lr) + sin * 0.143f, lg + cos * (1f - lg) + sin * 0.140f, lb + cos * (-lb) + sin * (-0.283f), 0f, 0f,
+                                    lr + cos * (-lr) + sin * (-(1f - lr)), lg + cos * (-lg) + sin * lg, lb + cos * (1f - lb) + sin * lb, 0f, 0f,
+                                    0f, 0f, 0f, 1f, 0f
+                                )
+                            )
+                            cm.timesAssign(hueMatrix)
+                        }
                         val b = adjBrightness
                         val brightnessMatrix = androidx.compose.ui.graphics.ColorMatrix(
                             floatArrayOf(

@@ -998,6 +998,17 @@ fun CollectionCard(
     val topGradientColor = Color.hsv(hue, 0.65f, 0.8f)
     val bottomGradientColor = Color.hsv((hue + 40f) % 360f, 0.85f, 0.5f)
 
+    // Subtle rotating Material 3 Expressive cookie background shape
+    val infiniteTransition = androidx.compose.animation.core.rememberInfiniteTransition(label = "cookie_bg")
+    val cookieRotation by androidx.compose.animation.core.animateFloat(
+        initialValue = 0f,
+        targetValue = 360f,
+        animationSpec = androidx.compose.animation.core.infiniteRepeatable(
+            animation = tween(durationMillis = 18000, easing = androidx.compose.animation.core.LinearEasing)
+        ),
+        label = "cookie_rotation"
+    )
+
     Box(
         modifier = modifier
             .graphicsLayer {
@@ -1005,8 +1016,9 @@ fun CollectionCard(
                 scaleY = animatedScale * pressScale
                 alpha = animatedAlpha
             }
-            .height(180.dp)
-            .clip(RoundedCornerShape(24.dp))
+            .height(210.dp)
+            .clip(RoundedCornerShape(28.dp))
+            .background(MaterialTheme.colorScheme.surfaceContainerLow)
             .clickable(
                 interactionSource = remember { MutableInteractionSource() },
                 indication = null
@@ -1031,15 +1043,15 @@ fun CollectionCard(
                 modifier = Modifier.fillMaxSize(),
                 contentScale = ContentScale.Crop
             )
-            // Gradient Overlay
+            // Minimal Gradient Overlay
             Box(
                 modifier = Modifier
                     .fillMaxSize()
                     .background(
                         Brush.verticalGradient(
                             colors = listOf(
-                                Color.Black.copy(alpha = 0.35f),
-                                Color.Black.copy(alpha = 0.85f)
+                                Color.Black.copy(alpha = 0.25f),
+                                Color.Black.copy(alpha = 0.78f)
                             )
                         )
                     )
@@ -1054,6 +1066,36 @@ fun CollectionCard(
                         )
                     )
             )
+        }
+        // Rotating scalloped cookie accent in the background
+        androidx.compose.foundation.Canvas(
+            modifier = Modifier
+                .size(140.dp)
+                .align(Alignment.TopEnd)
+                .graphicsLayer {
+                    translationX = 36f
+                    translationY = -36f
+                    rotationZ = if (reduceAnimations) 0f else cookieRotation
+                }
+        ) {
+            val path = androidx.compose.ui.graphics.Path()
+            val cx = size.width / 2f
+            val cy = size.height / 2f
+            val baseR = size.minDimension * 0.40f
+            val amp = size.minDimension * 0.08f
+            val lobes = 8
+            val steps = 72
+            for (i in 0..steps) {
+                val theta = (i.toDouble() / steps) * 2.0 * Math.PI
+                val r = baseR + amp * kotlin.math.cos(lobes * theta).toFloat()
+                val x = cx + r * kotlin.math.cos(theta).toFloat()
+                val y = cy + r * kotlin.math.sin(theta).toFloat()
+                if (i == 0) path.moveTo(x, y) else path.lineTo(x, y)
+            }
+            path.close()
+            drawPath(path = path, color = Color.White.copy(alpha = 0.14f))
+        }
+        if (imageModel == null) {
             // Soft overlay for text legibility
             Box(
                 modifier = Modifier

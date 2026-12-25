@@ -164,6 +164,23 @@ class DetailViewModel @Inject constructor(
                             val out = android.graphics.Bitmap.createBitmap(src.width, src.height, android.graphics.Bitmap.Config.ARGB_8888)
                             val canvas = android.graphics.Canvas(out)
                             val cm = android.graphics.ColorMatrix().apply { setSaturation(saturation) }
+                            if (hue != 0f) {
+                                val rad = Math.toRadians(hue.toDouble())
+                                val cos = kotlin.math.cos(rad).toFloat()
+                                val sin = kotlin.math.sin(rad).toFloat()
+                                val lr = 0.213f
+                                val lg = 0.715f
+                                val lb = 0.072f
+                                val hueMatrix = android.graphics.ColorMatrix(
+                                    floatArrayOf(
+                                        lr + cos * (1f - lr) + sin * (-lr), lg + cos * (-lg) + sin * (-lg), lb + cos * (-lb) + sin * (1f - lb), 0f, 0f,
+                                        lr + cos * (-lr) + sin * 0.143f, lg + cos * (1f - lg) + sin * 0.140f, lb + cos * (-lb) + sin * (-0.283f), 0f, 0f,
+                                        lr + cos * (-lr) + sin * (-(1f - lr)), lg + cos * (-lg) + sin * lg, lb + cos * (1f - lb) + sin * lb, 0f, 0f,
+                                        0f, 0f, 0f, 1f, 0f
+                                    )
+                                )
+                                cm.postConcat(hueMatrix)
+                            }
                             val bMatrix = android.graphics.ColorMatrix(
                                 floatArrayOf(
                                     1f, 0f, 0f, 0f, brightness,
@@ -178,9 +195,19 @@ class DetailViewModel @Inject constructor(
                             }
                             canvas.drawBitmap(src, 0f, 0f, paint)
                             src.recycle()
+                            val finalBmp = if (blur > 0f) {
+                                val scale = (1f / (1f + blur * 0.25f)).coerceIn(0.15f, 1f)
+                                val bw = (out.width * scale).toInt().coerceAtLeast(16)
+                                val bh = (out.height * scale).toInt().coerceAtLeast(16)
+                                val small = android.graphics.Bitmap.createScaledBitmap(out, bw, bh, true)
+                                val blurred = android.graphics.Bitmap.createScaledBitmap(small, out.width, out.height, true)
+                                if (small !== out && small !== blurred) small.recycle()
+                                if (blurred !== out) out.recycle()
+                                blurred
+                            } else out
                             val adjFile = File(file.parentFile, "adjusted_${System.currentTimeMillis()}.jpg")
-                            adjFile.outputStream().use { out.compress(android.graphics.Bitmap.CompressFormat.JPEG, 95, it) }
-                            out.recycle()
+                            adjFile.outputStream().use { finalBmp.compress(android.graphics.Bitmap.CompressFormat.JPEG, 95, it) }
+                            finalBmp.recycle()
                             adjFile
                         } else file
                     } else file

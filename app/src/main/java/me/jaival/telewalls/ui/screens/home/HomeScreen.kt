@@ -582,25 +582,28 @@ fun HomeScreen(
                             modifier = Modifier
                                 .align(Alignment.BottomCenter)
                                 .fillMaxWidth()
-                                .padding(24.dp),
-                            horizontalArrangement = Arrangement.spacedBy(12.dp)
+                                .padding(horizontal = 24.dp, vertical = 28.dp),
+                            horizontalArrangement = Arrangement.spacedBy(4.dp)
                         ) {
-                            OutlinedButton(
+                            Button(
                                 onClick = {
                                     if (wallpapers.isNotEmpty()) {
                                         randomPickedWallpaper = wallpapers.random()
                                     }
                                 },
-                                modifier = Modifier.weight(1f).height(52.dp),
-                                shape = RoundedCornerShape(16.dp),
-                                colors = ButtonDefaults.outlinedButtonColors(
-                                    containerColor = androidx.compose.ui.graphics.Color.Black.copy(alpha = 0.6f),
-                                    contentColor = androidx.compose.ui.graphics.Color.White
+                                modifier = Modifier.weight(1f).height(56.dp),
+                                shape = RoundedCornerShape(
+                                    topStart = 28.dp,
+                                    bottomStart = 28.dp,
+                                    topEnd = 6.dp,
+                                    bottomEnd = 6.dp
+                                ),
+                                colors = ButtonDefaults.buttonColors(
+                                    containerColor = MaterialTheme.colorScheme.secondaryContainer,
+                                    contentColor = MaterialTheme.colorScheme.onSecondaryContainer
                                 )
                             ) {
-                                Icon(Icons.Filled.Casino, contentDescription = null, modifier = Modifier.size(18.dp))
-                                Spacer(modifier = Modifier.width(6.dp))
-                                Text("Pick Again", fontWeight = FontWeight.Bold)
+                                Text("Pick Again", fontWeight = FontWeight.SemiBold)
                             }
                             Button(
                                 onClick = {
@@ -608,10 +611,19 @@ fun HomeScreen(
                                     randomPickedWallpaper = null
                                     onWallpaperClick(w.id)
                                 },
-                                modifier = Modifier.weight(1f).height(52.dp),
-                                shape = RoundedCornerShape(16.dp)
+                                modifier = Modifier.weight(1f).height(56.dp),
+                                shape = RoundedCornerShape(
+                                    topStart = 6.dp,
+                                    bottomStart = 6.dp,
+                                    topEnd = 28.dp,
+                                    bottomEnd = 28.dp
+                                ),
+                                colors = ButtonDefaults.buttonColors(
+                                    containerColor = MaterialTheme.colorScheme.primary,
+                                    contentColor = MaterialTheme.colorScheme.onPrimary
+                                )
                             ) {
-                                Text("Open Preview", fontWeight = FontWeight.Bold)
+                                Text("Open Preview", fontWeight = FontWeight.SemiBold)
                             }
                         }
                     }
