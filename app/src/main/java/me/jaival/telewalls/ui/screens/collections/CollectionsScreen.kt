@@ -1,5 +1,7 @@
 package me.jaival.telewalls.ui.screens.collections
 
+import androidx.compose.animation.core.animateFloat
+
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.snap
@@ -1000,7 +1002,7 @@ fun CollectionCard(
 
     // Subtle rotating Material 3 Expressive cookie background shape
     val infiniteTransition = androidx.compose.animation.core.rememberInfiniteTransition(label = "cookie_bg")
-    val cookieRotation by androidx.compose.animation.core.animateFloat(
+    val cookieRotation by infiniteTransition.animateFloat(
         initialValue = 0f,
         targetValue = 360f,
         animationSpec = androidx.compose.animation.core.infiniteRepeatable(

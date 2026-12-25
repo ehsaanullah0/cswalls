@@ -1,5 +1,13 @@
 package me.jaival.telewalls.ui.screens.settings
 
+import androidx.compose.material.icons.automirrored.outlined.ArrowBack
+import androidx.compose.material.icons.outlined.CheckCircle
+import androidx.compose.material.icons.outlined.Close
+import androidx.compose.material.icons.outlined.DeleteSweep
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.OutlinedButton
+
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.material3.Button
 import androidx.compose.material3.OutlinedTextField
@@ -444,7 +452,9 @@ fun SettingsScreen(
 
                                     Button(
                                         onClick = {
-                                            appUpdateViewModel.checkForUpdates(isManual = true)
+                                            updateViewModel.checkManual { msg ->
+                                                Toast.makeText(context, msg, Toast.LENGTH_SHORT).show()
+                                            }
                                             showUpToDateFullScreen = true
                                         },
                                         modifier = Modifier.fillMaxWidth().height(50.dp),
